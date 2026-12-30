@@ -1,0 +1,212 @@
+name: build-desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop]
+    paths:
+      - '.github/workflows/build-desktop.yml'
+      - 'packaging/**'
+      - 'desktop-app/**'
+
+env:
+  ELECTRON: '33.4.11'
+  WHISPER_TAG: 'v1.9.6'
+  MODEL: 'ggml-small-q5_1.bin'
+  MODEL_URL: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin'
+  MODEL_SHA: 'ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb'
+
+jobs:
+  linux:
+    name: linux (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [full, lite]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build whisper.cpp (whisper-cli) for Linux
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake build-essential
+          git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
+          cmake -S /tmp/whisper.cpp -B /tmp/build-whisper -DCMAKE_BUILD_TYPE=Release \
+            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF
+          cmake --build /tmp/build-whisper --target whisper-cli -j 4
+          mkdir -p out/engine/linux
+          cp /tmp/build-whisper/bin/whisper-cli out/engine/linux/whisper-cli
+          chmod +x out/engine/linux/whisper-cli
+          file out/engine/linux/whisper-cli
+          out/engine/linux/whisper-cli --help | head -3
+
+      - name: Assemble the AppDir
+        run: |
+          set -e
+          python3 -m pip install --quiet --break-system-packages pillow
+          curl -sL -o /tmp/electron-linux.zip "https://github.com/electron/electron/releases/download/v$ELECTRON/electron-v$ELECTRON-linux-x64.zip"
+          unzip -q /tmp/electron-linux.zip -d /tmp/electron-linux
+          APP=AppDir
+          rm -rf "$APP"; mkdir -p "$APP/usr/bin" "$APP/usr/share/icons/hicolor"
+          cp -a /tmp/electron-linux/. "$APP/usr/bin/"
+          mv "$APP/usr/bin/electron" "$APP/usr/bin/abber"
+          rm -f "$APP/usr/bin/resources/default_app.asar"
+          mkdir -p "$APP/usr/bin/resources/app"
+          rsync -a --exclude node_modules --exclude engine --exclude models --exclude '*.exe' --exclude '*.pdb' \
+            desktop-app/ "$APP/usr/bin/resources/app/"
+          mkdir -p "$APP/usr/bin/resources/app/engine/linux"
+          cp out/engine/linux/whisper-cli "$APP/usr/bin/resources/app/engine/linux/whisper-cli"
+          chmod +x "$APP/usr/bin/resources/app/engine/linux/whisper-cli"
+          if [ "${{ matrix.variant }}" = "full" ]; then
+            mkdir -p "$APP/usr/bin/resources/app/models"
+            curl -sL -o "$APP/usr/bin/resources/app/models/$MODEL" "$MODEL_URL"
+            echo "$MODEL_SHA  $APP/usr/bin/resources/app/models/$MODEL" | sha256sum -c -
+          fi
+          python3 packaging/make-icons-linux.py desktop-app/assets "$APP/usr/share/icons/hicolor"
+          cp desktop-app/assets/icon-256.png "$APP/abber.png"
+          printf '%s\n' '#!/bin/sh' 'HERE="$(dirname "$(readlink -f "$0")")"' 'exec "$HERE/usr/bin/abber" --no-sandbox "$@"' > "$APP/AppRun"
+          chmod +x "$APP/AppRun"
+          printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Abber' 'Name[ar]=عبّر' 'Comment=Speak Arabic, get English' 'Exec=abber --no-sandbox %U' 'Icon=abber' 'Terminal=false' 'Categories=Utility;AudioVideo;' > "$APP/abber.desktop"
+          printf 'commit %s\nvariant %s\nbuilt %s\n' "$GITHUB_SHA" "${{ matrix.variant }}" "$(date -u +%FT%TZ)" > "$APP/usr/bin/resources/app/BUILD.txt"
+          find "$APP" -maxdepth 2 | head -20
+
+      - name: Build the AppImage
+        run: |
+          set -e
+          curl -sL -o /tmp/appimagetool.AppImage https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool.AppImage
+          OUT="Abber-Linux-x86_64.AppImage"
+          if [ "${{ matrix.variant }}" = "lite" ]; then OUT="Abber-Linux-x86_64-Lite.AppImage"; fi
+          mkdir -p out
+          ARCH=x86_64 /tmp/appimagetool.AppImage --appimage-extract-and-run AppDir "out/$OUT" 2>&1 | tail -20
+          chmod +x "out/$OUT"
+          ls -la "out/$OUT"
+          sha256sum "out/$OUT"
+
+      - name: Smoke test - launch the AppImage and run the engine
+        run: |
+          set +e
+          sudo apt-get install -y -qq xvfb libasound2t64 || sudo apt-get install -y -qq xvfb libasound2
+          OUT="out/Abber-Linux-x86_64.AppImage"
+          if [ "${{ matrix.variant }}" = "lite" ]; then OUT="out/Abber-Linux-x86_64-Lite.AppImage"; fi
+          python3 packaging/make-silence-wav.py /tmp/silence.wav
+          rm -rf squashfs-root
+          "$OUT" --appimage-extract >/dev/null 2>&1
+          ENGINE=squashfs-root/usr/bin/resources/app/engine/linux/whisper-cli
+          if [ ! -x "$ENGINE" ]; then
+            echo "::error::the engine is missing from the AppImage"
+            exit 1
+          fi
+          echo "engine: present"
+          if [ -f "squashfs-root/usr/bin/resources/app/models/$MODEL" ]; then
+            "$ENGINE" -m "squashfs-root/usr/bin/resources/app/models/$MODEL" -f /tmp/silence.wav -l ar -nt 2>&1 | tail -6
+            echo "engine exit: $?"
+          else
+            echo "engine: lite build, no bundled model"
+          fi
+          xvfb-run -a "$OUT" --appimage-extract-and-run --no-sandbox > /tmp/app-launch.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 15); do sleep 1; kill -0 $PID 2>/dev/null || break; done
+          if kill -0 $PID 2>/dev/null; then echo "OK: app process alive after 15s"; else echo "app process exited before 15s"; fi
+          kill -9 $PID 2>/dev/null
+          pkill -9 -f 'Abber-Linux' 2>/dev/null
+          sleep 1
+          echo "--- launch log ---"
+          cat /tmp/app-launch.log
+          if grep -Eq "Uncaught|TypeError|ReferenceError|Cannot find module" /tmp/app-launch.log; then
+            echo "::error::the app crashed on launch"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abber-Linux-${{ matrix.variant }}
+          path: out/*.AppImage
+          if-no-files-found: error
+
+  windows:
+    name: windows (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [full, lite]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build whisper.cpp (whisper-cli.exe) for Windows with zig
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake build-essential python3-pip zip
+          python3 -m pip install --quiet --break-system-packages ziglang pillow
+          ZIGDIR=$(python3 -c "import ziglang,os;print(os.path.dirname(ziglang.__file__))")
+          printf '#!/bin/sh\nexec %s/zig cc -target x86_64-windows-gnu "$@"\n' "$ZIGDIR" > /tmp/zigcc
+          printf '#!/bin/sh\nexec %s/zig c++ -target x86_64-windows-gnu "$@"\n' "$ZIGDIR" > /tmp/zigcxx
+          chmod +x /tmp/zigcc /tmp/zigcxx
+          git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
+          cmake -S /tmp/whisper.cpp -B /tmp/build-win -G "Unix Makefiles" -DCMAKE_SYSTEM_NAME=Windows \
+            -DCMAKE_C_COMPILER=/tmp/zigcc -DCMAKE_CXX_COMPILER=/tmp/zigcxx -DWHISPER_BUILD_TESTS=OFF \
+            -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_EXE_LINKER_FLAGS="-static -static-libgcc -static-libstdc++"
+          cmake --build /tmp/build-win --target whisper-cli -j 4
+          mkdir -p out/engine
+          cp /tmp/build-win/bin/whisper-cli.exe out/engine/whisper-cli.exe
+          file out/engine/whisper-cli.exe
+
+      - name: Build the Windows helper with zig
+        run: |
+          set -e
+          ZIGDIR=$(python3 -c "import ziglang,os;print(os.path.dirname(ziglang.__file__))")
+          mkdir -p out/native
+          "$ZIGDIR/zig" cc -target x86_64-windows-gnu -O2 -static \
+            -o out/native/abber-native.exe desktop-app/native/abber-native.c -luser32 -lgdi32
+          file out/native/abber-native.exe
+
+      - name: Assemble the Windows package
+        run: |
+          set -e
+          curl -sL -o /tmp/electron-win.zip "https://github.com/electron/electron/releases/download/v$ELECTRON/electron-v$ELECTRON-win32-x64.zip"
+          unzip -q /tmp/electron-win.zip -d /tmp/electron-win
+          PKG=/tmp/Abber-win32-x64
+          rm -rf "$PKG"; cp -a /tmp/electron-win "$PKG"
+          mv "$PKG/electron.exe" "$PKG/Abber.exe"
+          rm -f "$PKG/resources/default_app.asar" "$PKG/LICENSES.chromium.html"
+          mkdir -p "$PKG/resources/app"
+          rsync -a --exclude node_modules --exclude engine --exclude models --exclude '*.exe' --exclude '*.pdb' \
+            desktop-app/ "$PKG/resources/app/"
+          mkdir -p "$PKG/resources/app/engine" "$PKG/resources/app/native"
+          cp out/engine/whisper-cli.exe "$PKG/resources/app/engine/whisper-cli.exe"
+          cp out/native/abber-native.exe "$PKG/resources/app/native/abber-native.exe"
+          if [ "${{ matrix.variant }}" = "full" ]; then
+            mkdir -p "$PKG/resources/app/models"
+            curl -sL -o "$PKG/resources/app/models/$MODEL" "$MODEL_URL"
+            echo "$MODEL_SHA  $PKG/resources/app/models/$MODEL" | sha256sum -c -
+          fi
+          cd "$PKG/locales"
+          ls | grep -v -E '^(ar|en-US|en-GB)\.pak$' | xargs -r rm -f
+          cd "$GITHUB_WORKSPACE"
+          printf 'commit %s\nvariant %s\nbuilt %s\n' "$GITHUB_SHA" "${{ matrix.variant }}" "$(date -u +%FT%TZ)" > "$PKG/resources/app/BUILD.txt"
+          python3 packaging/make-ico.py desktop-app/assets /tmp/icon.ico
+          python3 packaging/patch-exe-icon.py "$PKG/Abber.exe" /tmp/icon.ico
+          python3 packaging/patch-exe-icon.py "$PKG/Abber.exe" /tmp/icon.ico --list
+          ls "$PKG" | head -20
+          ls -la "$PKG/resources/app/engine" "$PKG/resources/app/native"
+
+      - name: Zip the Windows package
+        run: |
+          set -e
+          NAME="Abber-Windows-Full.zip"
+          if [ "${{ matrix.variant }}" = "lite" ]; then NAME="Abber-Windows-Lite.zip"; fi
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cd /tmp && zip -q -9 -r "$GITHUB_WORKSPACE/out/$NAME" Abber-win32-x64
+          ls -la "$GITHUB_WORKSPACE/out/$NAME"
+          sha256sum "$GITHUB_WORKSPACE/out/$NAME"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abber-Windows-${{ matrix.variant }}
+          path: out/*.zip
+          if-no-files-found: error
