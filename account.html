@@ -7,7 +7,7 @@
 <meta name="description" content="حسابك في عبّر: خطتك، اللي فاضل لك، واشتراكك.">
 <meta name="theme-color" content="#21533e">
 <script>try{if(localStorage.getItem('abber-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="./styles.css?v=20261230r">
+<link rel="stylesheet" href="./styles.css?v=20261230s">
 <style>
 @font-face{font-family:VazirFallback;src:local('Tahoma')}
 .acc-shell{max-width:1080px;margin:0 auto;padding:26px 22px 90px}
@@ -111,6 +111,7 @@
 @media(max-width:430px){.acc-top-links{gap:6px}.acc-top-links a,.acc-top-links button{padding:9px 10px;font-size:.84rem;white-space:nowrap}}
 .pay-plan>div:nth-child(2){white-space:nowrap}
 @media(max-width:430px){.pay-plan{padding:13px!important}.pay-plan>div:nth-child(2){font-size:1.4rem!important}}
+  .acc-owner-note{display:block;font-size:14px;line-height:1.7;opacity:.8;padding:4px 2px}
 </style>
 </head>
 <body>
@@ -174,8 +175,10 @@
       </article>
 
       <div class="acc-actions">
-        <a class="acc-btn acc-btn-primary" href="./pay.html">اشترك أو جدّد</a>
-        <a class="acc-btn acc-btn-secondary" href="./pay.html#receipt">عندي إيصال تحويل</a>
+        <a class="acc-btn acc-btn-primary acc-hidden" id="acc-dash" href="./admin.html">لوحة التحكم</a>
+        <span class="acc-owner-note acc-hidden" id="acc-owner-note">حسابك مستقل ومفتوح: مفيش خطة ولا حدود ولا تجديد.</span>
+        <a class="acc-btn acc-btn-primary" id="acc-cta-sub" href="./pay.html">اشترك أو جدّد</a>
+        <a class="acc-btn acc-btn-secondary" id="acc-cta-receipt" href="./pay.html#receipt">عندي إيصال تحويل</a>
         <button type="button" class="acc-btn acc-btn-ghost" id="acc-signout">تسجيل الخروج</button>
       </div>
     </section>
@@ -196,6 +199,6 @@
 })();
 </script>
 
-<script type="module" src="./account.js?v=20261230r"></script>
+<script type="module" src="./account.js?v=20261230s"></script>
 </body>
 </html>

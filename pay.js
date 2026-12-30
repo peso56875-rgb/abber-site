@@ -58,6 +58,19 @@ async function refresh() {
   $('pay-signin').classList.toggle('pay-hidden', !!session);
   $('pay-form').classList.toggle('pay-hidden', !session);
   if (!session) return;
+  const { data: flags } = await sb.rpc('account_flags');
+  if (flags && flags.is_owner) {
+    $('pay-form').classList.add('pay-hidden');
+    const host = document.querySelector('main') || document.body;
+    if (!document.getElementById('owner-note')) {
+      const n = document.createElement('div');
+      n.id = 'owner-note';
+      n.style.cssText = 'margin:22px auto;max-width:560px;padding:18px 20px;border:1px solid var(--line,#e6e6e6);border-radius:16px;font-size:15px;line-height:1.8;text-align:center';
+      n.textContent = 'حسابك مستقل ومفتوح — مش محتاج اشتراك ولا تجديد.';
+      host.prepend(n);
+    }
+    return;
+  }
   const { data: rows } = await sb.from('payments').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false }).limit(5);
   $('pay-history').innerHTML = (rows || []).map(r => {
     const st = r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'bad' : 'wait';

@@ -115,6 +115,20 @@ async function load() {
     sb.from('devices').select('id', { count: 'exact' }).eq('user_id', uid)
   ]);
 
+  const owner = !!profile?.is_owner;
+  document.documentElement.dataset.owner = owner ? '1' : '';
+  if (owner) {
+    $('acc-plan-name').textContent = 'حساب المالك';
+    $('acc-plan-price').textContent = 'مفتوح';
+    $('acc-bars').innerHTML = '<p class="acc-owner-note">مفيش حدود على حسابك: الترجمات والحروف والأجهزة كلها مفتوحة، ومش بيتحسب عليك أي خطة.</p>';
+    $('acc-expiry').textContent = 'حساب مستقل — مش تابع لأي خطة ومش بيتجدد';
+    $('acc-banner').classList.add('acc-hidden');
+    ['acc-cta-sub','acc-cta-receipt'].forEach(id => $(id) && $(id).classList.add('acc-hidden'));
+    show('panel');
+  }
+
+  sb.rpc('account_flags').then(({ data }) => { if (data && data.is_admin) $('acc-dash').classList.remove('acc-hidden'); }).catch(() => {});
+
   const now = new Date();
   const active = (subs || []).find(s => s.status === 'active' && new Date(s.expires_at) > now);
   const planId = active ? active.plan_id : (profile?.plan_id || 'free');
@@ -131,7 +145,7 @@ async function load() {
   const usedToday = rows.filter(r => r.day === today).reduce((a, r) => a + (r.translations || 0), 0);
   const charsToday = rows.filter(r => r.day === today).reduce((a, r) => a + (r.chars || 0), 0);
 
-  $('acc-bars').innerHTML =
+  if (!owner) $('acc-bars').innerHTML =
     bar('ترجمات النهاردة', usedToday, plan.daily_cap, 'ترجمة') +
     bar('إجمالي الترجمات في الخطة', usedTotal, plan.quota_translations, 'ترجمة') +
     bar('حروف النهاردة', charsToday, plan.chars_limit, 'حرف');
@@ -140,9 +154,10 @@ async function load() {
     ? `الاشتراك ساري لحد ${new Date(active.expires_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })} · أجهزة متصلة: ${devices?.length ?? 0} من ${plan.devices_limit}`
     : `مفيش اشتراك ساري · أجهزة متصلة: ${devices?.length ?? 0} من ${plan.devices_limit}`;
 
-  const trialLeft = Math.max(0, 2 - (profile?.trial_used || 0));
+  const trialLeft = owner ? 99 : Math.max(0, 2 - (profile?.trial_used || 0));
   const banner = $('acc-banner');
-  if (!active && trialLeft === 0) {
+  if (owner) { banner.classList.add('acc-hidden'); }
+  else if (!active && trialLeft === 0) {
     banner.textContent = 'خلصت الترجمتين المجانيتين. اشترك علشان تكمّل من غير انقطاع.';
     banner.classList.remove('acc-hidden');
   } else if (!active) {
