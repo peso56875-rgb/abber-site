@@ -1,4 +1,4 @@
-/* One source for the three platform cards. Both downloads.html and the home
+/* One source for the four platform cards. Both downloads.html and the home
    page render this block, so the two places cannot drift apart. */
 const cards = `
         <article class="dl-card">
@@ -20,12 +20,25 @@ const cards = `
           </div>
           <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span><h2>ويندوز</h2></div>
           <dl class="dl-meta">
-            <div><dt>الإصدار</dt><dd>قريب</dd></div>
-            <div><dt>الحجم</dt><dd>قريب</dd></div>
-            <div><dt>الحالة</dt><dd>في الطريق</dd></div>
+            <div><dt>الإصدار</dt><dd>1.2</dd></div>
+            <div><dt>الحجم</dt><dd>276 ميجا</dd></div>
+            <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
           </dl>
           <p class="dl-note">النسخة المكتبية بتشتغل على الجهاز، وبتحوّل كلامك من غير ما تفتح المتصفح.</p>
-          <a class="button button-primary dl-cta is-soon" aria-disabled="true">قريب</a>
+          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-Windows-1.2-Full.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل للويندوز</a>
+        </article>
+        <article class="dl-card">
+          <div class="dl-art" aria-hidden="true">
+            <img class="dl-char" src="art/dl-linux.webp" alt="" width="560" height="353" loading="lazy" decoding="async">
+          </div>
+          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span><h2>لينكس</h2></div>
+          <dl class="dl-meta">
+            <div><dt>الإصدار</dt><dd>1.2</dd></div>
+            <div><dt>الحجم</dt><dd>289 ميجا</dd></div>
+            <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
+          </dl>
+          <p class="dl-note">ملف AppImage واحد بيشتغل على معظم التوزيعات من غير تثبيت.</p>
+          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-1.2-x86_64.AppImage"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل AppImage</a>
         </article>
         <article class="dl-card">
           <div class="dl-art" aria-hidden="true">
