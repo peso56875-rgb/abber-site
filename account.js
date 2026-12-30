@@ -37,7 +37,10 @@ function looksLikeDefault(url) {
         const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
         const sd = Math.sqrt(lum.reduce((a, b) => a + (b - mean) ** 2, 0) / lum.length);
         resolve(sd < 26);
-      } catch (e) { resolve(false); }
+      } catch (e) {
+        // الصورة مش مسموح نقرا بكسلاتها (CORS) — بنرجّع شارة العلامة بدل ما نخمّن.
+        resolve(true);
+      }
     };
     img.onerror = () => resolve(true);
     img.src = url;
