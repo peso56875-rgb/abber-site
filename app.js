@@ -474,3 +474,129 @@ if (vocabTeach && vocabCard) {
     vocabTeach.disabled = true;
   });
 }
+
+/* hero narration: the Arabic sentence travels into the reply bubble */
+(function () {
+  const scene = document.querySelector('.hero-scene');
+  if (!scene) return;
+  const bubble = scene.querySelector('#narr-bubble');
+  const typed = scene.querySelector('#narr-typed');
+  const typedText = scene.querySelector('#narr-typed-text');
+  const sent = scene.querySelector('#narr-sent');
+  const arBubble = scene.querySelector('.speech-ar');
+  const enBubble = scene.querySelector('.speech-en');
+  if (!bubble || !typed || !arBubble || !enBubble) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pairs = [
+    ['ابعتلي لينك السايد بار', 'Send me the sidebar link.'],
+    ['الديدلاين بقى يوم الأحد', 'The deadline is Sunday.'],
+    ['راجع الـPR الجديد', 'Review the new PR.'],
+  ];
+  let index = 0;
+  let timers = [];
+  let typeTimer = null;
+
+  const place = (element, rect, sceneRect) => {
+    element.style.left = `${rect.left - sceneRect.left}px`;
+    element.style.top = `${rect.top - sceneRect.top}px`;
+  };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function typeWords(text, done) {
+    const words = text.split(' ');
+    let shown = 0;
+    typedText.textContent = '';
+    clearInterval(typeTimer);
+    typeTimer = setInterval(() => {
+      shown += 1;
+      typedText.textContent = words.slice(0, shown).join(' ');
+      if (shown >= words.length) {
+        clearInterval(typeTimer);
+        if (done) done();
+      }
+    }, 115);
+  }
+
+  function cycle() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    clearInterval(typeTimer);
+    const [arabic, english] = pairs[index % pairs.length];
+    const sceneRect = scene.getBoundingClientRect();
+    const startRect = arBubble.getBoundingClientRect();
+    const endRect = enBubble.getBoundingClientRect();
+
+    bubble.textContent = arabic;
+    place(bubble, startRect, sceneRect);
+    bubble.style.transform = 'none';
+    bubble.classList.add('is-on');
+    typed.classList.remove('is-on');
+    sent.classList.remove('is-on');
+    enBubble.style.opacity = '1';
+    arBubble.style.opacity = '0';
+
+    if (reduce) {
+      typedText.textContent = english;
+      const box = typed.getBoundingClientRect();
+      typedText.textContent = '';
+      const right = sceneRect.width * 0.76;
+      const left = Math.max(right - box.width, sceneRect.width * 0.05);
+      const top = sceneRect.height * 0.135;
+      typed.style.left = `${left}px`;
+      typed.style.top = `${top}px`;
+      const sentW = sent.getBoundingClientRect().width;
+      const sentH = sent.getBoundingClientRect().height;
+      sent.style.left = `${left - sentW - 8}px`;
+      sent.style.top = `${top + (box.height - sentH) / 2}px`;
+      typed.classList.add('is-on');
+      sent.classList.add('is-on');
+      later(() => { bubble.classList.remove('is-on'); typed.classList.remove('is-on'); sent.classList.remove('is-on'); arBubble.style.opacity = '1'; index += 1; }, 5200);
+      later(cycle, 5600);
+      return;
+    }
+
+    later(() => {
+      const dx = (endRect.left - startRect.left) + (endRect.width - startRect.width) / 2;
+      const dy = (endRect.top - startRect.top) + (endRect.height - startRect.height) / 2;
+      bubble.style.transform = `translate(${dx}px, ${dy}px) scale(.72)`;
+    }, 1500);
+
+    later(() => {
+      bubble.style.opacity = '0';
+      enBubble.style.opacity = '0';
+    }, 2450);
+
+    later(() => {
+      bubble.classList.remove('is-on');
+      bubble.style.opacity = '';
+      // right-align the reply bubble to the greeting bubble so it grows into the stage
+      typedText.textContent = english;
+      const box = typed.getBoundingClientRect();
+      typedText.textContent = '';
+      const right = sceneRect.width * 0.76;
+      const left = Math.max(right - box.width, sceneRect.width * 0.05);
+      const top = sceneRect.height * 0.135;
+      typed.style.left = `${left}px`;
+      typed.style.top = `${top}px`;
+      const sentW = sent.getBoundingClientRect().width;
+      const sentH = sent.getBoundingClientRect().height;
+      sent.style.left = `${left - sentW - 8}px`;
+      sent.style.top = `${top + (box.height - sentH) / 2}px`;
+      typed.classList.add('is-on');
+      typeWords(english, () => sent.classList.add('is-on'));
+    }, 2520);
+
+    later(() => {
+      sent.classList.remove('is-on');
+      typed.classList.remove('is-on');
+      enBubble.style.opacity = '1';
+      arBubble.style.opacity = '1';
+      index += 1;
+    }, 6400);
+    later(cycle, 7200);
+  }
+
+  if (document.readyState === 'complete') setTimeout(cycle, 1400);
+  else window.addEventListener('load', () => setTimeout(cycle, 1400), { once: true });
+})();
