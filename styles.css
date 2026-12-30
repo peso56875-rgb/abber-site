@@ -657,3 +657,9 @@ figure, p, h1, h2, h3 { margin: 0; }
 :root[data-theme="dark"] .phone-mock { color: #1c4436; }
 :root[data-theme="dark"] .phone-mock .brand-period { color: #c8593c; }
 :root[data-theme="dark"] .narr-typed { background: #fff9e4; }
+
+/* the hero stage is inline now, so it can follow the theme */
+.hero-illustration { width: 100%; height: auto; display: block; }
+:root[data-theme="dark"] .hero-illustration .stage { fill: #245e4c; }
+:root[data-theme="dark"] .hero-illustration .stage-ground { fill: #2f7159; opacity: .45; }
+:root[data-theme="dark"] .hero-illustration .dot-d { fill: #a9d9b6; opacity: .28; }
