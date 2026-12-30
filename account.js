@@ -12,6 +12,47 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => new Intl.NumberFormat('ar-EG').format(n);
 
+
+// الهوية البصرية: لو مفيش صورة حقيقية بنعرض الحرف الأول بلون العلامة، مش صورة جوجل الافتراضية.
+function initialBadge(name) {
+  const ch = (name.trim()[0] || 'ع').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="#21533e"/><text x="48" y="50" text-anchor="middle" dominant-baseline="central" font-family="Fustat,system-ui,sans-serif" font-size="42" font-weight="800" fill="#fbf7e6">${ch}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function looksLikeDefault(url) {
+  // صور جوجل الافتراضية خلفية لون واحد وحرف أبيض — بنقيس تباين البكسات.
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 32, 32);
+        const d = ctx.getImageData(0, 0, 32, 32).data;
+        const lum = [];
+        for (let i = 0; i < d.length; i += 4) lum.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+        const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
+        const sd = Math.sqrt(lum.reduce((a, b) => a + (b - mean) ** 2, 0) / lum.length);
+        resolve(sd < 26);
+      } catch (e) { resolve(false); }
+    };
+    img.onerror = () => resolve(true);
+    img.src = url;
+  });
+}
+
+async function setAvatar(url, name) {
+  const img = $('acc-avatar');
+  img.classList.remove('acc-hidden');
+  if (!url) { img.src = initialBadge(name); return; }
+  const isDefault = await looksLikeDefault(url);
+  img.src = isDefault ? initialBadge(name) : url;
+  img.onerror = () => { img.onerror = null; img.src = initialBadge(name); };
+}
+
 function show(which) {
   $('acc-loading').classList.toggle('acc-hidden', which !== 'loading');
   $('acc-signin').classList.toggle('acc-hidden', which !== 'signin');
@@ -33,10 +74,10 @@ $('acc-signout').addEventListener('click', async () => {
 });
 
 function bar(label, used, total, unit) {
-  const pct = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0;
   const left = Math.max(0, total - used);
+  const pct = total > 0 ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
   return `<div class="acc-bar-row">
-    <div class="acc-bar-top"><span>${label}</span><span>${fmt(left)} ${unit} فاضل من ${fmt(total)}</span></div>
+    <div class="acc-bar-top"><span>${label}</span><span>فاضل ${fmt(left)} من ${fmt(total)} ${unit}</span></div>
     <div class="acc-bar"><i style="width:${pct}%"></i></div>
   </div>`;
 }
@@ -50,8 +91,8 @@ async function load() {
   $('acc-name').textContent = meta.full_name || meta.name || 'صاحب الحساب';
   $('acc-email').textContent = session.user.email || '';
   const av = meta.avatar_url || meta.picture || '';
-  const img = $('acc-avatar');
-  if (av) { img.src = av; img.classList.remove('acc-hidden'); } else { img.classList.add('acc-hidden'); }
+  const name = meta.full_name || meta.name || session.user.email || 'ع';
+  setAvatar(av, name);
 
   const [{ data: profile }, { data: subs }, { data: usage }, { data: plans }, { data: devices }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', uid).maybeSingle(),
@@ -75,12 +116,12 @@ async function load() {
   const rows = usage || [];
   const usedTotal = rows.reduce((a, r) => a + (r.translations || 0), 0);
   const usedToday = rows.filter(r => r.day === today).reduce((a, r) => a + (r.translations || 0), 0);
-  const charsTotal = rows.reduce((a, r) => a + (r.chars || 0), 0);
+  const charsToday = rows.filter(r => r.day === today).reduce((a, r) => a + (r.chars || 0), 0);
 
   $('acc-bars').innerHTML =
     bar('ترجمات النهاردة', usedToday, plan.daily_cap, 'ترجمة') +
     bar('إجمالي الترجمات في الخطة', usedTotal, plan.quota_translations, 'ترجمة') +
-    bar('حروف النهاردة', charsTotal, plan.chars_limit, 'حرف');
+    bar('حروف النهاردة', charsToday, plan.chars_limit, 'حرف');
 
   $('acc-expiry').textContent = active
     ? `الاشتراك ساري لحد ${new Date(active.expires_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })} · أجهزة متصلة: ${devices?.length ?? 0} من ${plan.devices_limit}`
@@ -89,10 +130,10 @@ async function load() {
   const trialLeft = Math.max(0, 2 - (profile?.trial_used || 0));
   const banner = $('acc-banner');
   if (!active && trialLeft === 0) {
-    banner.textContent = 'خلّصت الترجمتين المجانيين. اشترك علشان تكمّل من غير انقطاع.';
+    banner.textContent = 'خلصت الترجمتين المجانيتين. اشترك علشان تكمّل من غير انقطاع.';
     banner.classList.remove('acc-hidden');
   } else if (!active) {
-    banner.textContent = `فاضل لك ${fmt(trialLeft)} ترجمة مجانية.`;
+    banner.textContent = trialLeft === 1 ? 'فاضل لك ترجمة واحدة مجانية.' : 'فاضل لك ترجمتان مجانيتان.';
     banner.classList.remove('acc-hidden');
   }
 
