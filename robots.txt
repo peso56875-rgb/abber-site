@@ -1,0 +1,5 @@
+# عَبِّر — public product site. Crawlers welcome everywhere except the admin and backend folders.
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /supabase/
