@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ee">
+  <meta name="description" content="عَبِّر يحوّل كلامك العربي لنص إنجليزي. اتكلم بلهجتك أو اكتب، وجرّب الترجمة مباشرة من متصفحك.">
+  <meta property="og:title" content="عَبِّر — اتكلم بالعربي. يطلع بالإنجليزي.">
+  <meta property="og:description" content="إملاء صوتي من العربي للإنجليزي. جرّبه من متصفحك.">
+  <meta property="og:type" content="website">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="عَبِّر">
+  <title>عَبِّر — اتكلم بالعربي. يطلع بالإنجليزي.</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fustat-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body id="top">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 11v2m4-5v8m5-12v16m5-13v10m4-6v2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-3 0h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11m-4-4 4 4 4-4M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-6 6 6-6-6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m6 6-6-6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-language" viewBox="0 0 24 24"><path d="M3 6h12M9 3v3m4 0c-.6 5-4 8.8-9 11m2-8c1.3 2.9 3.1 4.9 5.2 6.3M13 21l4-9 4 9m-6.8-2.8h5.6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3c.8 5 3 7.2 8 8-5 .8-7.2 3-8 8-.8-5-3-7.2-8-8 5-.8 7.2-3 8-8ZM19 13v6m-3-3h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.6 7-10V5l-7-3-7 3v7c0 6.4 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 5h4m-3 13.5h2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6.5 9h.1m3.6 0h.1m3.5 0h.1m3.6 0h.1M6.5 12h.1m3.6 0h.1m3.5 0h.1m3.6 0h.1m-9 3.5h7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.27 4.86L2 22l5.3-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.48-.72-2.94-1.16-4.78-4.2-4.92-4.4-.14-.2-1.16-1.55-1.16-2.95s.73-2.09 1-2.38c.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">انتقل للمحتوى</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="عَبِّر — الرئيسية">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+        <span>عَبِّر<span class="brand-period">.</span></span>
+      </a>
+      <nav class="navigation" id="navigation" aria-label="روابط الموقع">
+        <a href="#top" aria-current="location">الرئيسية</a>
+        <a href="#how">بيشتغل إزاي؟</a>
+        <a href="#demo">جرّبه بنفسك</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-light" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ثبّت نسخة الويب</a>
+        <button class="icon-button menu-toggle" type="button" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-wrap" aria-labelledby="hero-title">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <span class="eyebrow hero-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg> إملاء صوتي على طريقتك</span>
+          <h1 id="hero-title">
+            <span class="hero-line">اتكلم بالعربي<span class="period">.</span></span>
+            <span class="hero-line hero-accent">يطلع <span class="underlined">بالإنجليزي<span class="period">.</span><svg viewBox="0 0 340 19" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C78-3 228 0 336 7M32 16c82-8 168-11 226-7"/></svg></span></span>
+          </h1>
+          <p class="hero-description">قول اللي في بالك بلهجتك، وعَبِّر يحوّل كلامك لنص إنجليزي تقدر تنسخه لرسايلك وشغلك من غير ما تعيد كتابته.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> جرّب عَبِّر الآن</a>
+            <a class="button button-secondary" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ثبّت نسخة الويب</a>
+          </div>
+          <p class="hero-note"><span class="live-dot"></span> متاح من المتصفح <span class="separator"></span> بدون حساب</p>
+        </div>
+        <figure class="hero-scene">
+          <img src="./hero.svg" width="650" height="526" alt="ميكروفون أخضر وفقاعة محادثة برتقالية يحيّيان بعضهما" fetchpriority="high">
+          <span class="speech-bubble speech-ar" aria-hidden="true">أهلاً!</span>
+          <span class="speech-bubble speech-en" lang="en" dir="ltr" aria-hidden="true">Hello!</span>
+          <div class="scene-controls" role="group" aria-label="أمثلة سريعة">
+            <span class="scene-chip" dir="ltr" aria-hidden="true"><span>AR</span><svg class="icon"><use href="#i-right"/></svg><span>EN</span></span>
+            <button class="icon-button scene-next" type="button" aria-label="اعرض تحية تانية" title="اعرض تحية تانية"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <span class="sr-only" id="greeting-status" aria-live="polite"><span>أهلاً!</span> <span lang="en" dir="ltr">Hello!</span></span>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell dialect-wrap">
+      <div class="dialect-ribbon">
+        <p><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> كلِّمنا بلهجتك</p>
+        <ul aria-label="أمثلة اللهجات">
+          <li><a href="#demo" data-example-link="egypt"><span class="dialect-dot dot-peach"></span> مصري</a></li>
+          <li><a href="#demo" data-example-link="gulf"><span class="dialect-dot dot-green"></span> خليجي</a></li>
+          <li><a href="#demo" data-example-link="levant"><span class="dialect-dot dot-yellow"></span> شامي</a></li>
+          <li><a href="#demo" data-example-link="maghreb"><span class="dialect-dot dot-lavender"></span> مغاربي</a></li>
+        </ul>
+        <span class="dialect-aside">من غير ما تغيّر طريقتك.</span>
+      </div>
+    </div>
+
+    <section class="shell section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> تجربة مباشرة</span>
+        <h2 id="demo-title">جرّبها <span class="green-word">بصوتك.</span></h2>
+        <p>اختار لهجتك، اضغط على الميكروفون، أو اكتب جملة وشوف الترجمة.</p>
+      </div>
+      <div class="demo-card">
+        <div class="demo-toolbar">
+          <fieldset class="dialect-picker">
+            <legend class="sr-only">لهجة الإملاء والمثال</legend>
+            <label><input type="radio" name="dialect" value="egypt" checked><span>مصري</span></label>
+            <label><input type="radio" name="dialect" value="gulf"><span>خليجي</span></label>
+            <label><input type="radio" name="dialect" value="levant"><span>شامي</span></label>
+            <label><input type="radio" name="dialect" value="maghreb"><span>مغاربي</span></label>
+          </fieldset>
+          <button class="text-button sample-button" id="load-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> اعرض مثال</button>
+        </div>
+        <form id="translator-form">
+          <div class="translation-panels">
+            <div class="translation-panel source-panel">
+              <label class="panel-label" for="source-text"><span class="language-token token-ar" aria-hidden="true">ع</span> الكلام بالعربي</label>
+              <textarea id="source-text" name="source" dir="auto" rows="3" maxlength="420" spellcheck="false" placeholder="اكتب أو اتكلم بالعربي…">ممكن نأجّل الاجتماع لبكرة؟ كده هيبقى عندنا وقت نراجع الأرقام.</textarea>
+              <div class="panel-foot"><span class="example-tag" id="example-tag">مثال</span><span class="character-count" id="character-count" dir="ltr"></span></div>
+            </div>
+            <div class="translation-bridge" aria-hidden="true"><svg class="icon"><use href="#i-left"/></svg></div>
+            <div class="translation-panel result-panel">
+              <div class="result-header">
+                <span class="panel-label" id="result-label"><span class="language-token token-en" lang="en" aria-hidden="true">En</span> النص بالإنجليزي</span>
+                <button class="icon-button copy-button" id="copy-result" type="button" title="نسخ الترجمة" aria-label="نسخ الترجمة"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div id="result-text" class="result-text" role="region" aria-labelledby="result-label" aria-live="polite" dir="ltr" lang="en" tabindex="0">Could we move the meeting to tomorrow? That way, we’ll have time to review the numbers.</div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <button class="button button-primary mic-button" id="mic-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>ابدأ الكلام</span></button>
+            <button class="button button-secondary translate-button" id="translate-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg> ترجم النص</button>
+            <p class="status" id="demo-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+        <div class="demo-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> الميكروفون بيشتغل بس لما تضغط عليه. <button class="text-button" type="button" data-privacy>إزاي كلامي بيتعالج؟</button></div>
+        <p class="demo-privacy">الترجمة بتشتغل على جهازك لما المتصفح يدعمها. لو احتجنا خدمة خارجية، بنبعت <strong>النص العربي بس</strong> لـ MyMemory بعد موافقتك، والقاموس المحلي بيرجع يشتغل لو النت قطع.</p>
+      </div>
+      <noscript><p class="noscript">فعّل JavaScript في متصفحك علشان تستخدم الترجمة والإملاء الصوتي.</p></noscript>
+    </section>
+
+    <section class="how-section" id="how" aria-labelledby="how-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg> من الصوت للنص</span>
+          <h2 id="how-title">من الفكرة للرسالة، <span class="green-word">بثلاث خطوات.</span></h2>
+          <p>ركّز في اللي عايز تقوله، وسيب كتابة الإنجليزي لعَبِّر.</p>
+        </div>
+        <ol class="steps">
+          <li class="step step-mint">
+            <span class="step-number">01</span>
+            <span class="step-doodle" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+            <h3>اتكلم بطريقتك</h3><p>اختار لهجتك واضغط الميكروفون. اتكلم عادي، من غير ما تغيّر طريقتك.</p>
+          </li>
+          <li class="step step-peach">
+            <span class="step-number">02</span>
+            <span class="step-doodle" aria-hidden="true"><svg class="icon"><use href="#i-language"/></svg></span>
+            <h3>راجع الترجمة</h3><p>هتشوف اللي اتكتب بالعربي ومعاه النص بالإنجليزي. عدّل الأصل لو كلمة اتسمعت غلط.</p>
+          </li>
+          <li class="step step-yellow">
+            <span class="step-number">03</span>
+            <span class="step-doodle" aria-hidden="true"><svg class="icon"><use href="#i-copy"/></svg></span>
+            <h3>انسخها واستخدمها</h3><p>انسخ الإنجليزي وحطّه في الشات أو الإيميل أو المكان اللي بتكتب فيه.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="shell section vocab-section" id="vocab" aria-labelledby="vocab-title">
+      <div class="section-heading">
+        <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> المفردات</span>
+        <h2 id="vocab-title">اسم مشروعك، <span class="green-word">مش كلمة غريبة.</span></h2>
+        <p>أي أداة إملاء عادية هتسمع «بوص» وتكتبها boss. عَبِّر بيتعلم منك مرة واحدة، وبعدها بيفرّق بين مشروعك وبين مديرك.</p>
+      </div>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-head"><span>كلمة جديدة</span><span class="vocab-badge">خطوة واحدة</span></div>
+          <div class="vocab-row"><span class="vocab-k">سمعها</span><span class="vocab-chip" dir="ltr">boss</span></div>
+          <div class="vocab-row"><span class="vocab-k">المفروض تكون</span><span class="vocab-target" dir="ltr">BAUS</span></div>
+          <div class="vocab-row"><span class="vocab-k">السياق</span><span class="vocab-context" dir="ltr">business-analytics-ui-service</span></div>
+          <button class="button button-primary vocab-button" type="button" id="vocab-teach">علّمه الكلمة</button>
+          <p class="vocab-learned" id="vocab-learned" role="status">اتعلمها. من دلوقتي «بوص» في الشغل بتتكتب BAUS.</p>
+        </div>
+        <ul class="vocab-points">
+          <li><strong>بيتعلم منك، مش من القاموس.</strong> أسماء المشاريع والاختصارات اللي بتنطقها كل يوم بتتحفظ بسياقها.</li>
+          <li><strong>بيفرّق بالسياق.</strong> «بوص» في الاجتماع حاجة، و«بوص» في الشغل حاجة تانية خالص.</li>
+          <li><strong>من غير إعدادات.</strong> تقوله مرة، ويرجع يستخدمها لوحده في كل مرة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="shell section compare-section" id="compare" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg> قبل وبعد</span>
+        <h2 id="compare-title">نفس الجملة، <span class="green-word">مرتين.</span></h2>
+        <p>الفرق مش في الإنجليزي بس، الفرق في الوقت اللي بتضيعه وانت بتحاول تكتبه.</p>
+      </div>
+      <div class="compare-grid">
+        <article class="compare-card compare-before">
+          <span class="compare-tag">قبل</span>
+          <p class="compare-ar">محتاج أقول للمنتج إن الديدلاين بقى الأحد، وأطلب تأجيل الريفيو.</p>
+          <p class="compare-en" lang="en" dir="ltr">i need to tell the product team that the deadline is now sunday and ask to postpone the review</p>
+          <span class="compare-foot">تكتبها بإيدك، وتراجعها، وتصلّحها.</span>
+        </article>
+        <article class="compare-card compare-after">
+          <span class="compare-tag">بعد</span>
+          <p class="compare-ar">محتاج أقول للمنتج إن الديدلاين بقى الأحد، وأطلب تأجيل الريفيو.</p>
+          <p class="compare-en" lang="en" dir="ltr">I need to let the product team know the deadline moved to Sunday and ask to push the review.</p>
+          <span class="compare-foot">تتكلم، وتلاقيها جاهزة تنسخها.</span>
+        </article>
+      </div>
+    </section>
+    <section class="shell section download-section" id="download" aria-labelledby="download-title">
+      <div class="download-panel">
+        <div class="download-copy">
+          <span class="eyebrow download-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> عَبِّر على الموبايل</span>
+          <h2 id="download-title">خلي عَبِّر <span>على موبايلك.</span></h2>
+          <p>ضيف نسخة الويب لشاشتك الرئيسية وافتحها وقت ما تحتاجها. اتكلم أو اكتب بالعربي، وانسخ الإنجليزي لأي تطبيق.</p>
+          <button class="button button-cream" type="button" id="install-button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ضيف نسخة الويب</button>
+          <p id="install-status" class="install-status" role="status" hidden></p>
+          <p class="download-note"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> النسخة الحالية موقع قابل للتثبيت، مش كيبورد للنظام.</p>
+        </div>
+        <div class="phone-scene" aria-hidden="true">
+          <span class="phone-orbit"></span><span class="phone-spark spark-large">✧</span><span class="phone-spark spark-small">✦</span>
+          <div class="phone-mock">
+            <span class="phone-speaker"></span>
+            <div class="mock-brand"><span class="brand-mark"><svg class="icon"><use href="#i-wave"/></svg></span><strong>عَبِّر<span class="brand-period">.</span></strong></div>
+            <div class="mock-bubble mock-ar">صباح الخير يا جماعة!</div>
+            <div class="mock-bubble mock-en" lang="en" dir="ltr">Good morning, everyone!</div>
+            <div class="mock-mic"><svg class="icon"><use href="#i-mic"/></svg></div>
+            <span class="mock-line"></span>
+          </div>
+          <span class="phone-sticker" dir="ltr"><svg class="icon"><use href="#i-check"/></svg> <span lang="en">Ready to copy</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <span class="eyebrow section-eyebrow">الأسئلة الشائعة</span>
+        <h2 id="faq-title">عندك <span class="green-word">سؤال؟</span></h2>
+      </div>
+      <div class="faq-list">
+        <details name="faq" open><summary>هل عَبِّر بيتضاف للكيبورد دلوقتي؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>لأ. المتاح حالياً نسخة ويب تقدر تضيفها للشاشة الرئيسية وتنسخ منها. الإملاء من داخل كيبورد أندرويد محتاج تطبيق منفصل. وعلى آيفون، كيبورد الطرف الثالث ما يقدرش يسجّل من الميكروفون مباشرة.</p></details>
+        <details name="faq"><summary>هل لازم أتكلم بالفصحى؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>لأ. جرّب المصري، الخليجي، الشامي أو المغاربي. دقة الإملاء بتعتمد على اللغة اللي متصفحك بيدعمها وطريقة النطق. لو كلمة اتسمعت غلط، تقدر تعدّلها قبل الترجمة.</p></details>
+        <details name="faq"><summary>أعمل إيه لو الميكروفون ما اشتغلش؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>افتح الصفحة في تبويب مستقل وراجع إذن الميكروفون. لو المتصفح مش بيدعم الإملاء، اكتب النص في خانة العربي أو استخدم الإملاء من كيبورد جهازك وبعدين اضغط «ترجم النص».</p></details>
+        <details name="faq"><summary>بيحصل إيه لكلامي لما أترجمه؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. متصفحك بيتولّى التعرف على الصوت. بنستخدم الترجمة المدمجة في المتصفح لو متاحة؛ لو مش متاحة بنطلب إذنك قبل إرسال النص لخدمة MyMemory. <button class="text-button" type="button" data-privacy>تفاصيل الخصوصية</button></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#top" aria-label="عَبِّر — الرئيسية"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span><span>عَبِّر<span class="brand-period">.</span></span></a><p>لكل فكرة تستاهل تتقال.</p></div>
+      <div class="footer-links"><a href="#demo">جرّب عَبِّر</a><a href="#download">التثبيت</a><button class="text-button" type="button" data-privacy>الخصوصية</button></div>
+      <div class="footer-social">
+        <a class="icon-button" href="https://www.linkedin.com/in/mohamed-abdelhamid-mohamed-4975a1333/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a class="icon-button" href="https://github.com/peso56875-rgb" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="icon-button" href="mailto:ma9751252@gmail.com" aria-label="البريد الإلكتروني"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <a class="icon-button" href="https://wa.me/201205201537" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      </div>
+      <a class="icon-button back-to-top" href="#top" aria-label="العودة لأعلى"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="إغلاق" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+      <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+      <h2 id="install-title">ثبّت نسخة الويب</h2>
+      <p>هتفتح عَبِّر من أيقونة على الشاشة الرئيسية، مش من داخل الكيبورد.</p>
+      <div class="install-options">
+        <div><h3>آيفون <span lang="en" dir="ltr">iOS</span></h3><p>افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div>
+        <div><h3>أندرويد <span lang="en" dir="ltr">Android</span></h3><p>افتح الموقع في Chrome ← قائمة النقاط الثلاث ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>
+      </div>
+      <form method="dialog"><button class="button button-primary">تمام</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="إغلاق" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+      <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+      <h2 id="privacy-title">خصوصية كلامك</h2>
+      <ul class="privacy-list">
+        <li>عَبِّر بيبدأ الإملاء بطلب منك؛ المتصفح ممكن يعالج الصوت على جهازك أو يرسله لمزود الإملاء الخاص به.</li>
+        <li>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. المتصفح بيحتفظ بملفات الموقع فقط لتشغيل نسخة الويب.</li>
+        <li>لو الترجمة على الجهاز مش متاحة، تقدر تسمح بإرسال النص فقط إلى <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">MyMemory</a> لترجمته. ما تستخدمش الخدمة الخارجية لمحتوى حساس أو سري.</li>
+      </ul>
+      <form method="dialog"><button class="button button-primary">تمام</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="consent-dialog" aria-labelledby="consent-title" aria-describedby="consent-description">
+    <div class="dialog-inner">
+      <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg></span>
+      <h2 id="consent-title">نترجم بالخدمة الخارجية؟</h2>
+      <p id="consent-description">الترجمة المدمجة مش متاحة دلوقتي. لو وافقت، هنرسل <strong>النص العربي فقط</strong> لخدمة <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">MyMemory</a> للترجمة. ما تبعتش معلومات حساسة أو سرية.</p>
+      <form method="dialog" class="dialog-actions"><button class="button button-secondary" value="cancel" autofocus>إلغاء</button><button class="button button-primary" value="allow">موافق، ترجم النص</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

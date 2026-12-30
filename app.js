@@ -1,0 +1,476 @@
+import { hasArabic, translateOnDevice, translateExternally } from './translation.js';
+
+const greetings = [
+  ['أهلاً!', 'Hello!'],
+  ['صباح الخير!', 'Good morning!'],
+  ['إزيّك؟', 'How are you?'],
+  ['شكراً!', 'Thank you!'],
+];
+
+const dialects = {
+  egypt: {
+    locale: 'ar-EG',
+    source: 'ممكن نأجّل الاجتماع لبكرة؟ كده هيبقى عندنا وقت نراجع الأرقام.',
+    result: 'Could we move the meeting to tomorrow? That way, we’ll have time to review the numbers.',
+  },
+  gulf: {
+    locale: 'ar-SA',
+    source: 'خلّ الاجتماع باچر، عشان يمدينا نراجع الأرقام على راحتنا.',
+    result: 'Let’s have the meeting tomorrow so we have enough time to go over the numbers.',
+  },
+  levant: {
+    locale: 'ar-LB',
+    source: 'فينا نأجّل الاجتماع لبكرا؟ هيك منلحق نراجع الأرقام.',
+    result: 'Can we push the meeting to tomorrow? That’ll give us time to review the numbers.',
+  },
+  maghreb: {
+    locale: 'ar-MA',
+    source: 'واش نقدروا نأجلو الاجتماع للغد؟ هكّا يكون عندنا الوقت نراجعو الأرقام.',
+    result: 'Can we put off the meeting until tomorrow? That way, we’ll have time to review the numbers.',
+  },
+};
+
+const $ = selector => document.querySelector(selector);
+const source = $('#source-text');
+const result = $('#result-text');
+const demo = $('#demo');
+const status = $('#demo-status');
+const exampleTag = $('#example-tag');
+const counter = $('#character-count');
+const form = $('#translator-form');
+const copyButton = $('#copy-result');
+const mic = $('#mic-button');
+const micLabel = mic.querySelector('span');
+const micIcon = mic.querySelector('use');
+const translateButton = $('#translate-button');
+const sampleButton = $('#load-sample');
+const consentDialog = $('#consent-dialog');
+const radios = [...document.querySelectorAll('input[name="dialect"]')];
+const maxInput = source.maxLength;
+
+let dialect = 'egypt';
+let isExample = true;
+let activeTranslation;
+let activeSpeech;
+let copyVersion = 0;
+
+function announce(message = '', state = 'normal') {
+  status.textContent = message;
+  status.dataset.state = state;
+  status.hidden = !message;
+}
+
+function setResult(text) {
+  result.textContent = text || 'الترجمة هتظهر هنا.';
+  result.lang = text ? 'en' : 'ar';
+  result.dir = text ? 'ltr' : 'rtl';
+  result.classList.toggle('is-empty', !text);
+  copyButton.disabled = !text;
+  copyButton.querySelector('use').setAttribute('href', '#i-copy');
+  copyVersion++;
+}
+
+function refreshSource() {
+  counter.textContent = `${source.value.length} / ${maxInput}`;
+  exampleTag.hidden = !isExample;
+}
+
+function refreshControls() {
+  const speaking = Boolean(activeSpeech);
+  const translating = Boolean(activeTranslation);
+  source.readOnly = speaking;
+  mic.disabled = Boolean(activeSpeech?.stopping);
+  mic.setAttribute('aria-pressed', String(speaking));
+  micIcon.setAttribute('href', speaking ? '#i-stop' : '#i-mic');
+  micLabel.textContent = speaking ? (activeSpeech.stopping ? 'بنوقّف التسجيل…' : 'وقّف الكلام') : 'ابدأ الكلام';
+  translateButton.disabled = speaking || translating;
+  sampleButton.disabled = speaking;
+  radios.forEach(radio => { radio.disabled = speaking; });
+  result.setAttribute('aria-busy', String(translating));
+}
+
+function cancelTranslation() {
+  if (!activeTranslation) return;
+  const controller = activeTranslation;
+  activeTranslation = undefined;
+  controller.abort();
+  refreshControls();
+}
+
+function loadExample() {
+  cancelTranslation();
+  isExample = true;
+  source.value = dialects[dialect].source;
+  setResult(dialects[dialect].result);
+  refreshSource();
+  announce();
+}
+
+function changeDialect(value) {
+  if (!Object.hasOwn(dialects, value) || activeSpeech) return;
+  dialect = value;
+  radios.forEach(radio => { radio.checked = radio.value === value; });
+  if (isExample || !source.value.trim()) loadExample();
+}
+
+source.addEventListener('input', () => {
+  cancelTranslation();
+  isExample = false;
+  refreshSource();
+  setResult('');
+  announce();
+});
+sampleButton.addEventListener('click', loadExample);
+radios.forEach(radio => radio.addEventListener('change', () => changeDialect(radio.value)));
+document.querySelectorAll('[data-example-link]').forEach(link => {
+  link.addEventListener('click', () => changeDialect(link.dataset.exampleLink));
+});
+
+function askForExternalTranslation(signal) {
+  return new Promise(resolve => {
+    if (signal.aborted) return resolve(false);
+    consentDialog.returnValue = 'cancel';
+    const close = () => {
+      signal.removeEventListener('abort', abort);
+      resolve(!signal.aborted && consentDialog.returnValue === 'allow');
+    };
+    const abort = () => {
+      if (consentDialog.open) consentDialog.close('cancel');
+    };
+    consentDialog.addEventListener('close', close, { once: true });
+    signal.addEventListener('abort', abort, { once: true });
+    consentDialog.showModal();
+  });
+}
+
+async function runTranslation() {
+  if (activeSpeech || activeTranslation) return;
+  const text = source.value.trim();
+  if (!hasArabic(text)) {
+    announce(text ? 'اكتب جملة فيها كلام عربي علشان نترجمها.' : 'اكتب جملة بالعربي أو اضغط على الميكروفون الأول.', 'error');
+    source.focus();
+    return;
+  }
+  if (text === dialects[dialect].source) {
+    isExample = true;
+    setResult(dialects[dialect].result);
+    refreshSource();
+    announce('ده مثال جاهز. جرّب جملة من عندك!');
+    return;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  activeTranslation = controller;
+  setResult('');
+  refreshControls();
+  announce('بنترجم كلامك…');
+
+  try {
+    let translated;
+    try {
+      translated = await translateOnDevice(text, {
+        signal,
+        onProgress: progress => {
+          if (!signal.aborted) announce(progress >= 100 ? 'بنجهّز الترجمة على جهازك…' : `بننزّل حزمة اللغة للترجمة على جهازك (${progress}٪)…`);
+        },
+      });
+    } catch {
+      // A browser may expose Translator but not support this language pair or device.
+      signal.throwIfAborted();
+    }
+    signal.throwIfAborted();
+    if (!translated) {
+      if (!navigator.onLine) {
+        announce('الترجمة المدمجة مش متاحة على جهازك حالياً. اتصل بالإنترنت وحاول تاني.', 'error');
+        return;
+      }
+      announce('الترجمة المدمجة مش متاحة. محتاجين إذنك لاستخدام بديل.');
+      if (!(await askForExternalTranslation(signal))) {
+        if (!signal.aborted) announce('تم الإلغاء. النص ما اتبعتش لخدمة الترجمة.');
+        return;
+      }
+      announce('بنترجم النص…');
+      translated = await translateExternally(text, { signal });
+    }
+    signal.throwIfAborted();
+    setResult(translated);
+    announce('الترجمة جاهزة للنسخ.');
+  } catch (error) {
+    if (!signal.aborted) {
+      announce(error.message === 'RATE_LIMIT'
+        ? 'خدمة الترجمة وصلت لحدّها مؤقتاً. جرّب تاني بعد شوية.'
+        : 'الترجمة ما كملتش. راجع الاتصال أو جرّب جملة أقصر.', 'error');
+    }
+  } finally {
+    if (activeTranslation === controller) {
+      activeTranslation = undefined;
+      refreshControls();
+    }
+  }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  void runTranslation();
+});
+
+async function copyResult() {
+  if (copyButton.disabled) return;
+  const text = result.textContent;
+  const version = copyVersion;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    if (version !== copyVersion) return;
+    const buffer = document.createElement('textarea');
+    buffer.className = 'sr-only';
+    buffer.value = text;
+    buffer.readOnly = true;
+    demo.append(buffer);
+    buffer.select();
+    try { copied = document.execCommand('copy'); } catch { /* A browser can block clipboard access. */ }
+    buffer.remove();
+    copyButton.focus({ preventScroll: true });
+  }
+  if (version !== copyVersion) return;
+  if (copied) {
+    const icon = copyButton.querySelector('use');
+    icon.setAttribute('href', '#i-check');
+    announce('تم نسخ النص بالإنجليزي.');
+    setTimeout(() => {
+      if (version === copyVersion) icon.setAttribute('href', '#i-copy');
+    }, 1800);
+  } else {
+    const selection = window.getSelection();
+    if (selection) {
+      const range = document.createRange();
+      range.selectNodeContents(result);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    announce('النسخ التلقائي مش متاح. حدّد النص وانسخه يدويًا.');
+    result.focus({ preventScroll: true });
+  }
+}
+copyButton.addEventListener('click', () => void copyResult());
+
+const speechMessages = {
+  'not-allowed': 'المتصفح ما سمحش بالميكروفون. افتح الموقع في تبويب مستقل وراجع الإذن، أو اكتب النص.',
+  'service-not-allowed': 'الإملاء مش متاح في إعدادات المتصفح الحالي. جرّب متصفح تاني أو اكتب النص.',
+  'audio-capture': 'ما لقيناش ميكروفون متاح. راجع إعدادات جهازك أو اكتب النص.',
+  'no-speech': 'ما سمعناش كلام واضح. جرّب تاني أو اكتب النص.',
+  'language-not-supported': 'متصفحك مش بيدعم إملاء اللهجة دي. جرّب لهجة تانية أو اكتب النص.',
+  network: 'خدمة الإملاء مش متصلة. راجع الإنترنت أو اكتب النص.',
+  aborted: 'الإملاء اتوقف. تقدر تجرّب تاني أو تكتب النص.',
+};
+
+function fitInput(value) {
+  return value.slice(0, maxInput).replace(/[\uD800-\uDBFF]$/, '');
+}
+
+function releaseSpeech(session) {
+  clearTimeout(session.timer);
+  clearTimeout(session.stopTimer);
+  if (activeSpeech !== session) return false;
+  activeSpeech = undefined;
+  refreshControls();
+  return true;
+}
+
+function finishSpeech(session) {
+  if (!releaseSpeech(session) || session.failed) return;
+  const text = fitInput((session.finalText || session.latestText || '').trim());
+  if (!text) {
+    announce(speechMessages['no-speech'], 'error');
+    return;
+  }
+  isExample = false;
+  source.value = text;
+  refreshSource();
+  void runTranslation();
+}
+
+function stopSpeech(session) {
+  if (session.stopping) return;
+  session.stopping = true;
+  refreshControls();
+  announce('بنجهّز اللي سمعناه…');
+  session.stopTimer = setTimeout(() => {
+    finishSpeech(session);
+    try { session.recognizer.abort(); } catch { /* Recording may have already stopped. */ }
+  }, 2500);
+  try { session.recognizer.stop(); } catch {
+    finishSpeech(session);
+    try { session.recognizer.abort(); } catch { /* Recording may not have started. */ }
+  }
+}
+
+function startSpeech() {
+  if (activeSpeech) return stopSpeech(activeSpeech);
+  const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognizer || !window.isSecureContext) {
+    announce('الإملاء مش متاح في المتصفح ده. جرّب Chrome في تبويب مستقل أو اكتب النص هنا.', 'error');
+    source.focus({ preventScroll: true });
+    return;
+  }
+
+  cancelTranslation();
+  let recognizer;
+  try { recognizer = new Recognizer(); } catch {
+    announce('ما قدرناش نفتح الإملاء. جرّب تاني أو اكتب النص.', 'error');
+    return;
+  }
+  const session = { recognizer, finalText: '', latestText: '', failed: false, stopping: false };
+  activeSpeech = session;
+  recognizer.lang = dialects[dialect].locale;
+  recognizer.continuous = false;
+  recognizer.interimResults = true;
+  recognizer.maxAlternatives = 1;
+  recognizer.onstart = () => {
+    if (activeSpeech === session && !session.stopping) announce('بنسمعك… اتكلم بلهجتك.');
+  };
+  recognizer.onresult = event => {
+    if (activeSpeech !== session || session.failed) return;
+    const parts = Array.from(event.results);
+    session.finalText = parts.filter(part => part.isFinal).map(part => part[0].transcript.trim()).join(' ');
+    session.latestText = parts.map(part => part[0].transcript.trim()).join(' ');
+    if (!session.latestText.trim()) return;
+    isExample = false;
+    source.value = fitInput(session.latestText.trim());
+    setResult('');
+    refreshSource();
+    if (source.value.length >= maxInput) stopSpeech(session);
+  };
+  recognizer.onerror = event => {
+    if (activeSpeech !== session) return;
+    session.failed = true;
+    releaseSpeech(session);
+    announce(speechMessages[event.error] || 'الإملاء ما كملش. جرّب تاني أو اكتب النص.', 'error');
+  };
+  recognizer.onend = () => finishSpeech(session);
+  refreshControls();
+  announce('بنفتح الميكروفون… اسمح بالوصول لو المتصفح سأل.');
+  try {
+    session.timer = setTimeout(() => stopSpeech(session), 45_000);
+    recognizer.start();
+  } catch {
+    releaseSpeech(session);
+    announce('ما قدرناش نفتح الميكروفون. راجع الإذن أو اكتب النص.', 'error');
+  }
+}
+
+mic.addEventListener('click', startSpeech);
+window.addEventListener('pagehide', () => {
+  cancelTranslation();
+  if (activeSpeech) {
+    const session = activeSpeech;
+    releaseSpeech(session);
+    try { session.recognizer.abort(); } catch { /* The recording is already gone. */ }
+    announce('الإملاء اتوقف.');
+  }
+});
+
+const menu = $('.menu-toggle');
+const navigation = $('#navigation');
+const navLinks = [...navigation.querySelectorAll('a')];
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'اقفل القائمة' : 'افتح القائمة');
+  menu.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+  navigation.dataset.open = String(open);
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) && !navigation.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+function markNav() {
+  const target = window.location.hash || '#top';
+  for (const link of navLinks) {
+    if (link.hash === target) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', markNav);
+markNav();
+
+const scene = $('.hero-scene');
+const sceneNext = $('.scene-next');
+const visibleGreeting = [$('.speech-ar'), $('.speech-en')];
+const spokenGreeting = [...$('#greeting-status').children];
+let greetingIndex = 0;
+let greetingTimer;
+sceneNext.classList.add('is-ready');
+sceneNext.addEventListener('click', () => {
+  greetingIndex = (greetingIndex + 1) % greetings.length;
+  greetings[greetingIndex].forEach((text, index) => {
+    visibleGreeting[index].textContent = text;
+    spokenGreeting[index].textContent = text;
+  });
+  scene.classList.add('is-changing');
+  clearTimeout(greetingTimer);
+  greetingTimer = setTimeout(() => scene.classList.remove('is-changing'), 390);
+});
+
+const install = $('#install-button');
+const installDialog = $('#install-dialog');
+const installStatus = $('#install-status');
+let installPrompt;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+});
+install.addEventListener('click', async () => {
+  if (!installPrompt) {
+    installDialog.showModal();
+    return;
+  }
+  const prompt = installPrompt;
+  installPrompt = undefined;
+  install.disabled = true;
+  try {
+    const choice = (await prompt.prompt()) ?? (await prompt.userChoice);
+    if (choice?.outcome === 'accepted') markInstalled();
+    else installDialog.showModal();
+  } catch {
+    installDialog.showModal();
+  } finally {
+    install.disabled = false;
+  }
+});
+function markInstalled() {
+  installPrompt = undefined;
+  installStatus.textContent = 'تقدر تفتح عَبِّر من أيقونته على الشاشة الرئيسية.';
+  installStatus.hidden = false;
+}
+window.addEventListener('appinstalled', markInstalled);
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) markInstalled();
+
+const privacy = $('#privacy-dialog');
+document.querySelectorAll('[data-privacy]').forEach(button => button.addEventListener('click', () => privacy.showModal()));
+
+refreshSource();
+refreshControls();
+if ('serviceWorker' in navigator && window.self === window.top) {
+  window.addEventListener('load', () => { void navigator.serviceWorker.register('./sw.js').catch(() => {}); }, { once: true });
+}
+
+// vocabulary card: teach the word once
+const vocabTeach = document.querySelector('#vocab-teach');
+const vocabCard = vocabTeach && vocabTeach.closest('.vocab-card');
+if (vocabTeach && vocabCard) {
+  vocabTeach.addEventListener('click', () => {
+    vocabCard.classList.add('is-learned');
+    vocabTeach.textContent = 'اتعلمت';
+    vocabTeach.disabled = true;
+  });
+}
