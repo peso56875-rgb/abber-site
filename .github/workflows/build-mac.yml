@@ -7,7 +7,17 @@ on:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-13
+            arch: x64
+            asset: darwin-x64
+          - runner: macos-latest
+            arch: arm64
+            asset: darwin-arm64
+    runs-on: ${{ matrix.runner }}
     defaults:
       run:
         working-directory: desktop-app
@@ -34,7 +44,7 @@ jobs:
       - name: Assemble the .app
         run: |
           set -e
-          curl -sL -o /tmp/electron-mac.zip https://github.com/electron/electron/releases/download/v33.4.11/electron-v33.4.11-darwin-arm64.zip
+          curl -sL -o /tmp/electron-mac.zip https://github.com/electron/electron/releases/download/v33.4.11/electron-v33.4.11-${{ matrix.asset }}.zip
           unzip -q /tmp/electron-mac.zip -d /tmp/electron-mac || { echo "::error::electron zip download failed"; ls -la /tmp/electron-mac.zip; exit 1; }
           ls /tmp/electron-mac
           APP=/tmp/Abber.app
@@ -52,12 +62,13 @@ jobs:
           plutil -replace CFBundleIdentifier -string "com.peso.abber" "$APP/Contents/Info.plist"
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
-          ditto -c -k --sequesterRsrc --keepParent "$APP" Abber-mac.zip
+          ditto -c -k --sequesterRsrc --keepParent "$APP" Abber-mac-${{ matrix.arch }}.zip
+          mv Abber-mac-${{ matrix.arch }}.zip Abber-mac.zip
           ls -la Abber-mac.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Abber-mac
+          name: Abber-mac-${{ matrix.arch }}
           path: desktop-app/Abber-mac.zip
           if-no-files-found: error
 
