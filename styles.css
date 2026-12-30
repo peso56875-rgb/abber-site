@@ -569,7 +569,7 @@ figure, p, h1, h2, h3 { margin: 0; }
   --stroke: #2b5c4b;
   --d-line: #2b5c4b;
   --d-line-soft: #224d3f;
-  --d-well: #0c2c24;
+  --d-well: #11352c;
   --d-raise: #1a4d3e;
 }
 :root[data-theme="dark"] ::selection { background: #3d7f62; color: #fff; }
@@ -657,6 +657,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 :root[data-theme="dark"] .phone-mock { color: #1c4436; }
 :root[data-theme="dark"] .phone-mock .brand-period { color: #c8593c; }
 :root[data-theme="dark"] .narr-typed { background: #fff9e4; }
+:root[data-theme="dark"] .narr-sent { background: #9fd6b0; color: #123b2c; }
 
 /* the hero stage is inline now, so it can follow the theme */
 .hero-illustration { width: 100%; height: auto; display: block; }
