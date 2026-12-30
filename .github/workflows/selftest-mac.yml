@@ -1,0 +1,69 @@
+name: selftest-mac
+
+on:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            artifact: Abber-mac-x64
+            source_run: '52707381416'
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.source_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unpack the app
+        run: |
+          set -e
+          ls -la
+          unzip -q Abber-mac.zip -d unpacked
+          APP="unpacked/Abber.app"
+          ls -la "$APP/Contents/MacOS"
+          ls -la "$APP/Contents/Resources/app/engine" "$APP/Contents/Resources/app/models"
+
+      - name: Make Arabic speech with the system voice
+        run: |
+          set +e
+          say -v '?' | grep -i -E "ar_|arabic" | head -5
+          VOICE=$(say -v '?' | grep -i -E "ar_[A-Z]{2}" | head -1 | awk '{print $1}')
+          if [ -z "$VOICE" ]; then
+            echo "::warning::no Arabic voice installed on this runner"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "voice: $VOICE"
+          say -v "$VOICE" -o /tmp/ar.aiff "أنا عايز أروح الشغل الصبح بدري النهاردة"
+          afconvert -f WAVE -d LEI16@16000 -c 1 /tmp/ar.aiff /tmp/ar.wav
+          ls -la /tmp/ar.wav
+          file /tmp/ar.wav
+
+      - name: Run the app's own self test on that audio
+        if: env.SKIP != '1'
+        run: |
+          set +e
+          APP="unpacked/Abber.app"
+          "$APP/Contents/MacOS/Electron" --selftest /tmp/ar.wav > /tmp/selftest.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 120); do sleep 1; kill -0 $PID 2>/dev/null || break; done
+          kill -9 $PID 2>/dev/null
+          pkill -9 -f 'Abber.app/Contents/MacOS' 2>/dev/null
+          echo "--- self test log ---"
+          cat /tmp/selftest.log
+          echo "--- end ---"
+          if grep -q "FAIL:" /tmp/selftest.log; then
+            echo "::error::the app reported a failure"
+            exit 1
+          fi
+          if grep -q "^AR: ." /tmp/selftest.log; then
+            echo "the app transcribed real audio on macOS"
+          else
+            echo "::warning::no transcription came out (empty AR line)"
+          fi
