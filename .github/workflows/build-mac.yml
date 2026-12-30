@@ -70,21 +70,31 @@ jobs:
           mv Abber-mac-${{ matrix.arch }}.zip Abber-mac.zip
           ls -la Abber-mac.zip
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abber-mac-${{ matrix.arch }}
+          path: desktop-app/Abber-mac.zip
+          if-no-files-found: error
+
       - name: Smoke test - launch the app and catch JS crashes
+        if: always()
         run: |
           APP=/tmp/Abber.app
-          "$APP/Contents/MacOS/Electron" --version || true
-          file "$APP/Contents/MacOS/Electron"
+          echo "binary: $(file "$APP/Contents/MacOS/Electron")"
           codesign -dv "$APP" 2>&1 | head -5 || true
-          "$APP/Contents/MacOS/Electron" > /tmp/app-launch.log 2>&1 &
+          "$APP/Contents/MacOS/Electron" --version > /tmp/app-version.log 2>&1 < /dev/null &
+          VPID=$!
+          for i in $(seq 1 10); do sleep 1; kill -0 $VPID 2>/dev/null || break; done
+          kill -9 $VPID 2>/dev/null || true
+          echo "--- version log ---"; cat /tmp/app-version.log || true
+          "$APP/Contents/MacOS/Electron" > /tmp/app-launch.log 2>&1 < /dev/null &
           PID=$!
-          sleep 20
-          if kill -0 $PID 2>/dev/null; then
-            echo "OK: app process alive after 20s"
-            kill $PID 2>/dev/null || true
-          else
-            echo "app process exited before 20s"
-          fi
+          for i in $(seq 1 20); do sleep 1; kill -0 $PID 2>/dev/null || break; done
+          if kill -0 $PID 2>/dev/null; then echo "OK: app process alive after 20s"; else echo "app process exited before 20s"; fi
+          kill -9 $PID 2>/dev/null || true
+          pkill -9 -f 'Abber.app/Contents/MacOS' 2>/dev/null || true
+          pkill -9 -f 'Abber.app/Contents/Frameworks' 2>/dev/null || true
+          sleep 2
           echo "--- launch log ---"
           cat /tmp/app-launch.log || true
           echo "--- end log ---"
@@ -92,12 +102,7 @@ jobs:
             echo "::error::app crashed on launch (see log above)"
             exit 1
           fi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Abber-mac-${{ matrix.arch }}
-          path: desktop-app/Abber-mac.zip
-          if-no-files-found: error
+          echo "smoke step done"
 
       - name: Attach to release (when a tag triggered this)
         if: startsWith(github.ref, 'refs/tags/desktop-v')
