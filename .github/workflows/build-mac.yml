@@ -30,7 +30,7 @@ jobs:
           git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
           cmake -S /tmp/whisper.cpp -B /tmp/build-whisper -DCMAKE_BUILD_TYPE=Release \
             -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF \
-            -DGGML_METAL=OFF -DGGML_ACCELERATE=ON
+            -DGGML_METAL=OFF -DGGML_ACCELERATE=ON -DBUILD_SHARED_LIBS=OFF
           cmake --build /tmp/build-whisper --target whisper-cli -j 4
           mkdir -p out/engine
           cp /tmp/build-whisper/bin/whisper-cli out/engine/whisper-cli
@@ -87,7 +87,12 @@ jobs:
           curl -sL -o /tmp/sample.wav https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav || true
           ENGINE="$APP/Contents/Resources/app/engine/whisper-cli"
           echo "engine binary: $(file "$ENGINE")"
-          otool -L "$ENGINE" | head -10 || true
+          otool -L "$ENGINE"
+          if otool -L "$ENGINE" | grep -E '\.dylib' | grep -v -E '/usr/lib/|/System/' ; then
+            echo "::error::the engine links libraries that are not inside the app bundle"
+            exit 1
+          fi
+          echo "engine links only system libraries"
           "$ENGINE" --help > /tmp/engine-help.log 2>&1 < /dev/null
           echo "engine --help exit: $?"
           tail -3 /tmp/engine-help.log || true

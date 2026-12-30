@@ -20,6 +20,9 @@ jobs:
   linux:
     name: linux (${{ matrix.variant }})
     runs-on: ubuntu-latest
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
     strategy:
       fail-fast: false
       matrix:
@@ -30,22 +33,28 @@ jobs:
       - name: Build whisper.cpp (whisper-cli) for Linux
         run: |
           set -e
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq cmake build-essential
+          apt-get update -qq
+          apt-get install -y -qq cmake build-essential curl unzip zip file rsync python3 python3-pip xvfb libasound2
           git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
           cmake -S /tmp/whisper.cpp -B /tmp/build-whisper -DCMAKE_BUILD_TYPE=Release \
-            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF
+            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF \
+            -DBUILD_SHARED_LIBS=OFF -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++"
           cmake --build /tmp/build-whisper --target whisper-cli -j 4
           mkdir -p out/engine/linux
           cp /tmp/build-whisper/bin/whisper-cli out/engine/linux/whisper-cli
           chmod +x out/engine/linux/whisper-cli
           file out/engine/linux/whisper-cli
+          ldd out/engine/linux/whisper-cli
+          if ldd out/engine/linux/whisper-cli | grep -E 'libwhisper|libggml' ; then
+            echo "::error::the engine is linked against libraries that are not bundled"
+            exit 1
+          fi
           out/engine/linux/whisper-cli --help | head -3
 
       - name: Assemble the AppDir
         run: |
           set -e
-          python3 -m pip install --quiet --break-system-packages pillow
+          python3 -m pip install --quiet pillow
           curl -sL -o /tmp/electron-linux.zip "https://github.com/electron/electron/releases/download/v$ELECTRON/electron-v$ELECTRON-linux-x64.zip"
           unzip -q /tmp/electron-linux.zip -d /tmp/electron-linux
           APP=AppDir
@@ -88,7 +97,6 @@ jobs:
       - name: Smoke test - launch the AppImage and run the engine
         run: |
           set +e
-          sudo apt-get install -y -qq xvfb libasound2t64 || sudo apt-get install -y -qq xvfb libasound2
           OUT="out/Abber-Linux-x86_64.AppImage"
           if [ "${{ matrix.variant }}" = "lite" ]; then OUT="out/Abber-Linux-x86_64-Lite.AppImage"; fi
           python3 packaging/make-silence-wav.py /tmp/silence.wav
@@ -100,9 +108,21 @@ jobs:
             exit 1
           fi
           echo "engine: present"
+          if ldd "$ENGINE" | grep -E 'libwhisper|libggml' ; then
+            echo "::error::the engine inside the AppImage needs libraries that are not there"
+            exit 1
+          fi
+          curl -sL -o /tmp/sample.wav https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav
           if [ -f "squashfs-root/usr/bin/resources/app/models/$MODEL" ]; then
-            "$ENGINE" -m "squashfs-root/usr/bin/resources/app/models/$MODEL" -f /tmp/silence.wav -l ar -nt 2>&1 | tail -6
+            "$ENGINE" -m "squashfs-root/usr/bin/resources/app/models/$MODEL" -f /tmp/sample.wav -nt -np > /tmp/engine-run.log 2>&1
             echo "engine exit: $?"
+            tail -5 /tmp/engine-run.log
+            if grep -q "my fellow Americans" /tmp/engine-run.log; then
+              echo "the engine transcribed real audio"
+            else
+              echo "::error::the engine produced no transcription"
+              exit 1
+            fi
           else
             echo "engine: lite build, no bundled model"
           fi
@@ -150,11 +170,17 @@ jobs:
           cmake -S /tmp/whisper.cpp -B /tmp/build-win -G "Unix Makefiles" -DCMAKE_SYSTEM_NAME=Windows \
             -DCMAKE_C_COMPILER=/tmp/zigcc -DCMAKE_CXX_COMPILER=/tmp/zigcxx -DWHISPER_BUILD_TESTS=OFF \
             -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=OFF \
             -DCMAKE_EXE_LINKER_FLAGS="-static -static-libgcc -static-libstdc++"
           cmake --build /tmp/build-win --target whisper-cli -j 4
           mkdir -p out/engine
           cp /tmp/build-win/bin/whisper-cli.exe out/engine/whisper-cli.exe
           file out/engine/whisper-cli.exe
+          objdump -p out/engine/whisper-cli.exe | grep -i "DLL Name"
+          if objdump -p out/engine/whisper-cli.exe | grep -i -E "DLL Name: (whisper|ggml)" ; then
+            echo "::error::the windows engine needs DLLs that are not bundled"
+            exit 1
+          fi
 
       - name: Build the Windows helper with zig
         run: |

@@ -1,0 +1,61 @@
+name: selftest-windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop]
+    paths:
+      - '.github/workflows/selftest-windows.yml'
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Abber-Windows-full
+          run-id: '52708503346'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unpack the package
+        shell: pwsh
+        run: |
+          Expand-Archive -Path Abber-Windows-Full.zip -DestinationPath pkg -Force
+          Get-ChildItem pkg\Abber-win32-x64 | Select-Object -First 12 Name, Length
+          Get-ChildItem pkg\Abber-win32-x64\resources\app\engine
+
+      - name: Get real speech audio
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav' -OutFile speech.wav
+          Get-Item speech.wav | Select-Object Name, Length
+
+      - name: Run the engine on that audio
+        shell: pwsh
+        run: |
+          $engine = "pkg\Abber-win32-x64\resources\app\engine\whisper-cli.exe"
+          $model = "pkg\Abber-win32-x64\resources\app\models\ggml-small-q5_1.bin"
+          & $engine -m $model -f speech.wav -nt -np 2>&1 | Tee-Object engine.log
+          $code = $LASTEXITCODE
+          "engine exit: $code"
+          if ($code -ne 0) { Write-Error "the engine exited with $code"; exit 1 }
+          $text = Get-Content engine.log -Raw
+          if ($text -match 'my fellow Americans') { "the engine transcribed real audio on Windows" }
+          else { Write-Error "no transcription in the engine output"; exit 1 }
+
+      - name: Launch the app and see whether it stays up
+        shell: pwsh
+        run: |
+          $exe = "pkg\Abber-win32-x64\Abber.exe"
+          $proc = Start-Process -FilePath $exe -ArgumentList '--no-sandbox' -PassThru -RedirectStandardOutput app.log -RedirectStandardError app.err
+          Start-Sleep -Seconds 20
+          if ($proc.HasExited) {
+            "app exited early with code $($proc.ExitCode)"
+            Get-Content app.log, app.err -ErrorAction SilentlyContinue
+            Write-Error "the app did not stay running"
+            exit 1
+          }
+          "OK: app process alive after 20s"
+          Get-Process | Where-Object { $_.ProcessName -like 'Abber*' } | Select-Object ProcessName, Id
+          Stop-Process -Name Abber -Force -ErrorAction SilentlyContinue
+          Get-Content app.err -ErrorAction SilentlyContinue | Select-Object -First 20
