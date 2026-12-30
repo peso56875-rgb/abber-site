@@ -29,7 +29,8 @@ jobs:
         run: |
           git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
           cmake -S /tmp/whisper.cpp -B /tmp/build-whisper -DCMAKE_BUILD_TYPE=Release \
-            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF
+            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF \
+            -DGGML_METAL=OFF -DGGML_ACCELERATE=ON
           cmake --build /tmp/build-whisper --target whisper-cli -j 4
           mkdir -p out/engine
           cp /tmp/build-whisper/bin/whisper-cli out/engine/whisper-cli
@@ -83,6 +84,16 @@ jobs:
           APP=/tmp/Abber.app
           echo "binary: $(file "$APP/Contents/MacOS/Electron")"
           codesign -dv "$APP" 2>&1 | head -5 || true
+          curl -sL -o /tmp/sample.wav https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav || true
+          ENGINE="$APP/Contents/Resources/app/engine/whisper-cli"
+          echo "engine binary: $(file "$ENGINE")"
+          otool -L "$ENGINE" | head -10 || true
+          "$ENGINE" --help > /tmp/engine-help.log 2>&1 < /dev/null
+          echo "engine --help exit: $?"
+          tail -3 /tmp/engine-help.log || true
+          "$ENGINE" -m "$APP/Contents/Resources/app/models/ggml-small-q5_1.bin" -f /tmp/sample.wav -nt -np > /tmp/engine-run.log 2>&1 < /dev/null
+          echo "engine run exit: $?"
+          tail -20 /tmp/engine-run.log || true
           "$APP/Contents/MacOS/Electron" --version > /tmp/app-version.log 2>&1 < /dev/null &
           VPID=$!
           for i in $(seq 1 10); do sleep 1; kill -0 $VPID 2>/dev/null || break; done
