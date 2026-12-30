@@ -13,7 +13,7 @@ let session = null;
 function pick(p) {
   plan = p;
   document.querySelectorAll('.pay-plan').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plan === p)));
-  $('pay-amount').textContent = new Intl.NumberFormat('ar-EG').format(PRICES[p]);
+  $('pay-amount').textContent = PRICES[p].toLocaleString('en-US');
 }
 document.querySelectorAll('.pay-plan').forEach(b => b.addEventListener('click', () => pick(b.dataset.plan)));
 pick('annual');
