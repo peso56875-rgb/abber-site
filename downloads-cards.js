@@ -7,12 +7,12 @@ const cards = `
           </div>
           <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg></span><h2>أندرويد</h2></div>
           <dl class="dl-meta">
-            <div><dt>الإصدار</dt><dd>1.4</dd></div>
-            <div><dt>الحجم</dt><dd>510 كيلوبايت</dd></div>
+            <div><dt>الإصدار</dt><dd>1.5</dd></div>
+            <div><dt>الحجم</dt><dd>518 كيلوبايت</dd></div>
             <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
           </dl>
           <p class="dl-note">كيبورد كامل بالعربي، بالإيموجي والاقتراحات، وبتحويل الكلام العربي لإنجليزي في نفس المكان.</p>
-          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.4/abber-1.4.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل APK</a>
+          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.5/abber-1.5.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل APK</a>
         </article>
         <article class="dl-card">
           <div class="dl-art" aria-hidden="true">
