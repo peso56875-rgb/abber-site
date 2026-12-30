@@ -154,14 +154,18 @@ async function load() {
     ? `الاشتراك ساري لحد ${new Date(active.expires_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })} · أجهزة متصلة: ${devices?.length ?? 0} من ${plan.devices_limit}`
     : `مفيش اشتراك ساري · أجهزة متصلة: ${devices?.length ?? 0} من ${plan.devices_limit}`;
 
-  const trialLeft = owner ? 99 : Math.max(0, 2 - (profile?.trial_used || 0));
+  let trialLeft = owner ? 99 : Math.max(0, 1 - (profile?.trial_used || 0));
+  if (!owner) {
+    const { data: ts } = await sb.rpc('trial_state', { p_surface: 'web' });
+    if (ts) trialLeft = ts.subscribed ? 99 : Math.max(0, Number(ts.remaining) || 0);
+  }
   const banner = $('acc-banner');
   if (owner) { banner.classList.add('acc-hidden'); }
   else if (!active && trialLeft === 0) {
-    banner.textContent = 'خلصت الترجمتين المجانيتين. اشترك علشان تكمّل من غير انقطاع.';
+    banner.textContent = 'خلصت الترجمات المجانية. اشترك علشان تكمّل من غير انقطاع.';
     banner.classList.remove('acc-hidden');
   } else if (!active) {
-    banner.textContent = trialLeft === 1 ? 'فاضل لك ترجمة واحدة مجانية.' : 'فاضل لك ترجمتان مجانيتان.';
+    banner.textContent = trialLeft === 1 ? 'فاضل لك ترجمة واحدة مجانية على الموقع.' : `فاضل لك ${trialLeft} ترجمات مجانية على الموقع.`;
     banner.classList.remove('acc-hidden');
   }
 
