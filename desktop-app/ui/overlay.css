@@ -1,0 +1,56 @@
+@font-face { font-family: Fustat; src: url('../assets/fonts/fustat-arabic.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Baloo; src: url('../assets/fonts/baloo-arabic.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { font-family: Fustat, Tahoma, sans-serif; }
+
+.card {
+  position: absolute; inset: 8px;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: rgba(22, 70, 58, .95);
+  border: 1px solid rgba(255, 244, 217, .16);
+  box-shadow: 0 16px 34px rgba(10, 36, 29, .38);
+  color: #fff4d9;
+}
+.mark { position: relative; width: 56px; height: 56px; flex: none; display: grid; place-items: center; }
+.halo {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(242, 164, 124, .75);
+  animation: halo 1.9s ease-out infinite;
+}
+.halo-2 { animation-delay: .65s; }
+@keyframes halo {
+  0% { transform: scale(.72); opacity: .85; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+.badge {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: #21533e; display: grid; place-items: center;
+  border: 1px solid rgba(255, 244, 217, .18);
+}
+.badge .icon { width: 24px; height: 24px; fill: none; stroke: #fff4d9; stroke-width: 2.2; stroke-linecap: round; }
+.meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.title { font-family: Baloo, Fustat, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .1px; }
+.sub { font-size: 11.5px; color: rgba(255, 244, 217, .68); }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.bars span {
+  width: 3px; border-radius: 2px; background: #f2a47c; height: 4px;
+  animation: bounce 1.05s ease-in-out infinite;
+}
+.bars span:nth-child(2) { animation-delay: .12s; }
+.bars span:nth-child(3) { animation-delay: .26s; }
+.bars span:nth-child(4) { animation-delay: .38s; }
+.bars span:nth-child(5) { animation-delay: .2s; }
+.bars span:nth-child(6) { animation-delay: .32s; }
+.bars span:nth-child(7) { animation-delay: .08s; }
+@keyframes bounce { 0%, 100% { height: 4px; opacity: .6; } 50% { height: 13px; opacity: 1; } }
+
+.card[data-state="thinking"] .halo { animation: none; opacity: 0; }
+.card[data-state="thinking"] .bars span { animation-duration: 1.6s; background: rgba(255, 244, 217, .6); }
+.card[data-state="done"] { background: rgba(33, 83, 62, .95); }
+.card[data-state="done"] .halo { animation: none; opacity: 0; }
+.card[data-state="done"] .bars { display: none; }
+.card[data-state="done"] .badge { background: #2f674e; }

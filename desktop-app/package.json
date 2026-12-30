@@ -1,0 +1,10 @@
+{
+  "name": "abber",
+  "productName": "Abber",
+  "version": "1.0.0",
+  "description": "عَبِّر — اتكلم بالعربي، يطلع بالإنجليزي",
+  "main": "src/main.js",
+  "author": "Peso",
+  "license": "MIT",
+  "private": true
+}
