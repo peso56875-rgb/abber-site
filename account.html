@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | عَبِّر</title>
+<meta name="description" content="حسابك في عَبِّر: خطتك، رصيد الترجمات، والأجهزة المتصلة.">
+<meta name="theme-color" content="#21533e">
+<script>try{if(localStorage.getItem('abber-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="./styles.css?v=20261230i">
+<style>
+.acc-wrap{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+.acc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.acc-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.acc-card{background:var(--paper-lighter,#fffcf4);border:2px solid rgba(25,59,49,.14);border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(25,59,49,.08);margin-bottom:18px}
+.acc-card h2{margin:0 0 6px;font-size:1.1rem}
+.acc-muted{color:var(--muted,#4e6255);font-size:.95rem;margin:0}
+.acc-user{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.acc-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(25,59,49,.16);background:#dfe9df}
+.acc-name{font-weight:800;font-size:1.05rem}
+.acc-email{color:var(--muted,#4e6255);font-size:.9rem;direction:ltr;unicode-bidi:embed}
+.acc-plan{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.acc-plan-name{font-size:1.5rem;font-weight:800;color:var(--ink)}
+.acc-price{font-weight:700;color:var(--muted,#4e6255)}
+.acc-bars{display:grid;gap:14px;margin-top:16px}
+.acc-bar-row{display:grid;gap:6px}
+.acc-bar-top{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700}
+.acc-bar{height:12px;border-radius:999px;background:rgba(25,59,49,.12);overflow:hidden}
+.acc-bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7cab8c,#4f8f6b);transition:width .4s ease}
+.acc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.acc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:#fffcf4;text-decoration:none}
+.acc-btn.ghost{background:transparent;color:var(--ink)}
+.acc-btn:disabled{opacity:.55;cursor:not-allowed}
+.acc-note{background:rgba(221,128,101,.14);border:2px solid rgba(221,128,101,.5);border-radius:18px;padding:16px 18px;margin-bottom:18px;font-weight:700;color:var(--ink)}
+.acc-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border-radius:999px;padding:15px 24px;border:2px solid rgba(25,59,49,.2);background:#fff;color:#193b31;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer}
+.acc-google:hover{border-color:var(--ink)}
+.acc-hidden{display:none!important}
+.acc-fine{font-size:.85rem;color:var(--muted,#4e6255);margin-top:14px}
+.acc-spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(25,59,49,.25);border-top-color:var(--ink);animation:accspin .8s linear infinite}
+@keyframes accspin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="acc-wrap" id="main">
+  <div class="acc-head">
+    <a class="acc-brand" href="./index.html">عَبِّر</a>
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="الوضع الغامق">
+      <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+
+  <section id="acc-loading" class="acc-card">
+    <div style="display:flex;align-items:center;gap:12px"><span class="acc-spin"></span><p class="acc-muted">بنجيب بيانات حسابك…</p></div>
+  </section>
+
+  <section id="acc-signin" class="acc-card acc-hidden">
+    <h2>ادخل علشان تشوف حسابك</h2>
+    <p class="acc-muted">بندخل بحساب جوجل بس. مفيش باسورد جديد تحفظه.</p>
+    <div class="acc-actions"><button class="acc-google" id="acc-google" type="button">المتابعة بحساب جوجل</button></div>
+    <p class="acc-fine" id="acc-signin-msg"></p>
+  </section>
+
+  <section id="acc-panel" class="acc-hidden">
+    <div id="acc-banner" class="acc-note acc-hidden"></div>
+
+    <div class="acc-card">
+      <div class="acc-user">
+        <img class="acc-avatar" id="acc-avatar" alt="" referrerpolicy="no-referrer">
+        <div>
+          <div class="acc-name" id="acc-name">—</div>
+          <div class="acc-email" id="acc-email">—</div>
+        </div>
+      </div>
+      <div class="acc-plan">
+        <div>
+          <div class="acc-muted">خطتك الحالية</div>
+          <div class="acc-plan-name" id="acc-plan-name">—</div>
+        </div>
+        <div class="acc-price" id="acc-plan-price"></div>
+      </div>
+      <div class="acc-bars" id="acc-bars"></div>
+      <div class="acc-actions">
+        <a class="acc-btn" id="acc-subscribe" href="./pay.html">اشترك أو جدّد</a>
+        <a class="acc-btn ghost" href="./pay.html#receipt">عندي إيصال تحويل</a>
+        <button class="acc-btn ghost" id="acc-signout" type="button">تسجيل الخروج</button>
+      </div>
+      <p class="acc-fine" id="acc-expiry"></p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./account.js?v=20261230i"></script>
+<script>
+document.getElementById('theme-toggle')?.addEventListener('click',()=>{
+  const d=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=d?'':'dark';
+  try{localStorage.setItem('abber-theme',d?'light':'dark')}catch(e){}
+});
+</script>
+</body>
+</html>
