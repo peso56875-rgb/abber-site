@@ -14,6 +14,8 @@ function pick(p) {
   plan = p;
   document.querySelectorAll('.pay-plan').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plan === p)));
   $('pay-amount').textContent = PRICES[p].toLocaleString('en-US');
+  const lb = document.getElementById('pay-plan-label');
+  if (lb) lb.textContent = p === 'annual' ? 'سنوي' : 'شهري';
 }
 document.querySelectorAll('.pay-plan').forEach(b => b.addEventListener('click', () => pick(b.dataset.plan)));
 pick('annual');
@@ -21,6 +23,12 @@ pick('annual');
 document.querySelectorAll('.pay-copy').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'اتنسخ'; setTimeout(() => b.textContent = 'انسخ', 1500); } catch (e) {}
 }));
+
+function paintPlan() {
+  const label = document.getElementById('pay-plan-label');
+  if (label) label.textContent = plan === 'annual' ? 'سنوي' : 'شهري';
+}
+paintPlan();
 
 const drop = $('pay-drop'), input = $('pay-file'), preview = $('pay-preview');
 drop.addEventListener('click', () => input.click());
@@ -80,7 +88,6 @@ $('pay-form').addEventListener('submit', async (e) => {
       amount_egp: amount,
       wallet: $('pay-wallet').value,
       sender_number: $('pay-sender').value.trim(),
-      transfer_ref: $('pay-ref').value.trim() || null,
       receipt_path: path,
       receipt_hash: hash,
       status: 'pending'

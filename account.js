@@ -77,12 +77,21 @@ $('acc-signout').addEventListener('click', async () => {
   location.reload();
 });
 
+function pips(left, total) {
+  if (!total || total > 12) return '';
+  let out = '<div class="pips">';
+  for (let i = 0; i < total; i++) out += `<span class="pip${i < left ? ' on' : ''}">${i < left ? '✓' : ''}</span>`;
+  return out + '</div>';
+}
+
 function bar(label, used, total, unit) {
   const left = Math.max(0, total - used);
-  const pct = total > 0 ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
-  return `<div class="acc-bar-row">
-    <div class="acc-bar-top"><span>${label}</span><span>فاضل ${fmt(left)} من ${fmt(total)} ${unit}</span></div>
-    <div class="acc-bar"><i style="width:${pct}%"></i></div>
+  const pct = total > 0 ? Math.max(0, Math.min(100, (used / total) * 100)) : 0;
+  const marks = pips(left, total) || `<div class="meter${used === 0 ? ' is-empty' : ''}"><i style="width:${pct}%"></i></div>`;
+  return `<div class="quota-row">
+    <div class="quota-top"><span class="quota-label">${label}</span>
+      <span class="quota-num">${fmt(left)}<small>من ${fmt(total)} ${unit}</small></span></div>
+    ${marks}
   </div>`;
 }
 

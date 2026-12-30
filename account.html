@@ -4,98 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسابي | عَبِّر</title>
-<meta name="description" content="حسابك في عَبِّر: خطتك، رصيد الترجمات، والأجهزة المتصلة.">
+<meta name="description" content="حسابك في عبّر: خطتك، اللي فاضل لك، واشتراكك.">
 <meta name="theme-color" content="#21533e">
 <script>try{if(localStorage.getItem('abber-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="./styles.css?v=20261230n">
+<link rel="stylesheet" href="./styles.css?v=20261230r">
 <style>
-.acc-wrap{max-width:760px;margin:0 auto;padding:32px 20px 72px}
-.acc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.acc-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
-.acc-card{background:var(--paper-lighter,#fffcf4);border:2px solid rgba(25,59,49,.14);border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(25,59,49,.08);margin-bottom:18px}
-.acc-card h2{margin:0 0 6px;font-size:1.1rem}
-.acc-muted{color:var(--muted,#4e6255);font-size:.95rem;margin:0}
-.acc-user{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.acc-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(25,59,49,.16);background:#dfe9df}
-.acc-name{font-weight:800;font-size:1.05rem}
-.acc-email{color:var(--muted,#4e6255);font-size:.9rem;direction:ltr;unicode-bidi:embed}
-.acc-plan{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.acc-plan-name{font-size:1.5rem;font-weight:800;color:var(--ink)}
-.acc-price{font-weight:700;color:var(--muted,#4e6255)}
-.acc-bars{display:grid;gap:14px;margin-top:16px}
-.acc-bar-row{display:grid;gap:6px}
-.acc-bar-top{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700}
-.acc-bar{height:12px;border-radius:999px;background:rgba(25,59,49,.12);overflow:hidden}
-.acc-bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7cab8c,#4f8f6b);transition:width .4s ease}
-.acc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.acc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:#fffcf4;text-decoration:none}
-.acc-btn.ghost{background:transparent;color:var(--ink)}
-.acc-btn:disabled{opacity:.55;cursor:not-allowed}
-.acc-note{background:rgba(221,128,101,.14);border:2px solid rgba(221,128,101,.5);border-radius:18px;padding:16px 18px;margin-bottom:18px;font-weight:700;color:var(--ink)}
-.acc-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border-radius:999px;padding:15px 24px;border:2px solid rgba(25,59,49,.2);background:#fff;color:#193b31;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer}
-.acc-google:hover{border-color:var(--ink)}
+@font-face{font-family:VazirFallback;src:local('Tahoma')}
+.acc-shell{max-width:1080px;margin:0 auto;padding:26px 22px 90px}
+.acc-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-block-end:34px}
+.acc-brand{display:flex;align-items:center;gap:10px;font:800 1.35rem/1 var(--display);color:var(--ink);text-decoration:none}
+.acc-brand .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--green-dark);color:#fff5da;transform:rotate(-7deg);box-shadow:0 2px 0 #143c2e}
+.acc-top-links{display:flex;align-items:center;gap:8px}
+.acc-top-links a,.acc-top-links button{font:800 .92rem/1 var(--arabic);color:var(--ink);text-decoration:none;background:var(--paper-lighter);border:1px solid #cfd6c6;border-radius:11px;padding:10px 14px;cursor:pointer;box-shadow:0 2px 0 #e6e2d4}
+.acc-top-links a:hover,.acc-top-links button:hover{border-color:var(--green-dark)}
 .acc-hidden{display:none!important}
-.acc-fine{font-size:.85rem;color:var(--muted,#4e6255);margin-top:14px}
-.acc-spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(25,59,49,.25);border-top-color:var(--ink);animation:accspin .8s linear infinite}
-@keyframes accspin{to{transform:rotate(360deg)}}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:7px 13px;border:1px solid #b5cbb6;border-radius:99px;background:#f7f8e9;color:var(--green-dark);font:800 .78rem/1 var(--arabic);box-shadow:0 3px 0 #adc7ad;transform:rotate(-2deg)}
+.acc-h1{margin:0 0 12px;font:800 clamp(30px,5vw,52px)/1.15 var(--display);color:var(--ink);letter-spacing:-.01em}
+.acc-lead{margin:0 0 22px;max-width:46ch;color:var(--muted);font-size:1.02rem;line-height:1.75}
+.acc-card{background:var(--paper-lighter);border:1px solid #d9dece;border-radius:22px;box-shadow:0 5px 0 #e9e7d9,0 16px 38px #314b3110}
+.acc-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 22px;border-radius:13px;border:1px solid transparent;font:800 1rem/1.2 var(--arabic);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.acc-btn-primary{background:var(--green-dark);color:#fff9e9;box-shadow:0 4px 0 #15392b}
+.acc-btn-primary:hover{background:#2c664d;box-shadow:0 6px 0 #15392b;transform:translateY(-1px)}
+.acc-btn-secondary{background:var(--paper-lighter);color:var(--ink);border-color:#c9cfc0;box-shadow:0 3px 0 #e9e5d8}
+.acc-btn-secondary:hover{border-color:var(--green-dark);transform:translateY(-1px)}
+.acc-btn-ghost{background:transparent;color:var(--muted);border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.acc-btn-ghost:hover{color:var(--ink)}
+:root[data-theme="dark"] .acc-btn-secondary{background:#1d5343;border-color:#2f7a5c;color:#f4f0e2;box-shadow:0 3px 0 #0f3a2c}
+
+.acc-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:14px 0 26px}
+@media(max-width:820px){.acc-hero{grid-template-columns:1fr;gap:10px}}
+.acc-hero-art{position:relative;display:grid;place-items:center;min-height:340px}
+.acc-hero-art .acc-cast-body{width:min(100%,300px);height:auto;display:block}
+.acc-cast-dark{position:absolute;inset:0;margin:auto;opacity:0}
+:root[data-theme="dark"] .acc-cast-light{opacity:0}
+:root[data-theme="dark"] .acc-cast-dark{opacity:1}
+.google-btn{display:inline-flex;flex-direction:row-reverse;align-items:center;gap:12px;min-height:58px;padding:10px 24px 10px 14px;border-radius:15px;border:1px solid var(--green-dark);background:var(--paper-lighter);color:var(--ink);font:800 1.02rem/1.2 var(--arabic);cursor:pointer;box-shadow:0 4px 0 #d9d5c4;transition:transform .16s ease,box-shadow .16s ease}
+.google-btn:hover{transform:translateY(-1px);box-shadow:0 6px 0 #d9d5c4}
+.google-btn .gmark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px #e3dfd0;flex:0 0 auto}
+.google-btn .gmark img{display:block;width:22px;height:22px}
+.google-btn .glabel{display:grid;gap:2px;text-align:start}
+.google-btn .glabel small{font:700 .72rem/1 var(--arabic);color:var(--muted)}
+.acc-note{margin:14px 0 0;color:var(--muted);font-size:.88rem;min-height:1.2em}
+.acc-banner{margin:0 0 18px;padding:14px 18px;border-radius:16px;border:1px solid #e3b9a5;background:var(--peach);color:#7d3320;font-weight:800;font-size:.95rem}
+.acc-who{display:flex;align-items:center;gap:14px;margin-block-end:20px}
+.acc-who img{width:54px;height:54px;border-radius:50%;border:2px solid #cfd6c6;object-fit:cover;background:#dfe9df}
+.acc-who-name{font:800 1.05rem/1.3 var(--arabic);color:var(--ink)}
+.acc-who-mail{font-size:.86rem;color:var(--muted)}
+.plan-card{position:relative;overflow:hidden;border-radius:24px;border:1px solid #14402f;background:var(--green-dark);color:#fdf7e4;box-shadow:0 7px 0 #14382d,0 22px 44px #1a3a2c1f}
+.plan-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 26px 18px;background:radial-gradient(120% 150% at 100% 0%,#2f7a5c 0%,#21533e 60%)}
+.plan-name{font:800 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0}
+.plan-sub{margin:6px 0 0;font-size:.9rem;color:#cfe2cf}
+.plan-chip{align-self:flex-start;padding:8px 14px;border-radius:99px;background:#fff3d8;color:var(--green-dark);font:800 .8rem/1 var(--arabic);transform:rotate(3deg);box-shadow:0 3px 0 #102b23}
+.plan-body{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;padding:18px 26px 20px}
+@media(max-width:700px){.plan-body{grid-template-columns:1fr}}
+.plan-cast{width:190px;height:auto;justify-self:start;filter:drop-shadow(0 10px 16px #0c2b201f)}
+@media(max-width:700px){.plan-cast{display:none}}
+#acc-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.quota-row{margin:0;padding:15px 16px;border-radius:15px;background:#1b493a;border:1px solid #2c6a4e;display:grid;gap:12px;align-content:space-between;min-height:98px}
+.quota-top{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.quota-num{font-size:1.75rem}
+.quota-row{padding:18px 20px}
+.meter{height:13px}
+@media(max-width:700px){#acc-bars{grid-template-columns:1fr}}
+.quota-row{margin-block-end:18px}
+.quota-row:last-child{margin-block-end:0}
+.quota-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-block-end:9px}
+.quota-label{font:800 .84rem/1.2 var(--arabic);color:#cfe2cf;letter-spacing:.01em}
+.quota-num{font:800 1.5rem/1 var(--display);color:#fff9e9}
+.quota-num small{font:700 .74rem/1 var(--arabic);color:#bcd6c0;margin-inline-start:6px}
+.pips{display:flex;gap:10px;flex-wrap:wrap;align-self:end}
+.pip{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 .82rem/1 var(--display);border:2px solid #4b8a6b;background:#1b493a;color:#9dc3a6;box-shadow:inset 0 -2px 0 #14382d}
+.pip.on{background:#fff3d8;border-color:#fff3d8;color:var(--green-dark);box-shadow:0 3px 0 #102b23}
+.meter{position:relative;height:12px;border-radius:99px;background:#0e2f26;overflow:hidden;box-shadow:inset 0 1px 3px #06170f}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9fd3ae,#fff3d8);transition:width .3s ease}
+.meter.is-empty{background:repeating-linear-gradient(135deg,#0e2f26 0 6px,#123a2e 6px 12px)}
+.plan-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:15px 26px;background:#1b493a;border-block-start:1px solid #2c6a4e;font-size:.86rem;color:#cfe2cf}
+.acc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:22px}
+.acc-actions .acc-btn-primary{flex:1 1 220px}
+@media(max-width:520px){.acc-actions .acc-btn{width:100%}}
+
+/* dark theme surfaces */
+:root[data-theme="dark"] .plan-card{background:#17463a;border-color:#2f7a5c;box-shadow:0 7px 0 #0a241d,0 22px 44px #00000033}
+:root[data-theme="dark"] .plan-card-top{background:radial-gradient(120% 150% at 100% 0%,#2a6b52 0%,#17463a 60%)}
+:root[data-theme="dark"] .plan-chip{background:#f7f2df;color:#1c4436;box-shadow:0 3px 0 #0a241d}
+:root[data-theme="dark"] .plan-sub{color:#b9d3bd}
+:root[data-theme="dark"] .plan-foot{background:#0f3a2c;border-block-start-color:#2b5c4b;color:#b6caba}
+:root[data-theme="dark"] .quota-label{color:#b9d3bd}
+:root[data-theme="dark"] .pip{background:#123b2e;border-color:#3d7361}
+:root[data-theme="dark"] .meter{background:#0d2a21}
+:root[data-theme="dark"] .acc-btn-primary{background:#2f7a5c;color:#f8f4e6;box-shadow:0 4px 0 #0a241d}
+:root[data-theme="dark"] .acc-btn-primary:hover{background:#378f6d}
+:root[data-theme="dark"] .acc-brand .brand-mark{background:#2c7a5a}
+:root[data-theme="dark"] .google-btn .gmark{background:#2c7a5a}
+:root[data-theme="dark"] .google-btn{border-color:#3d7361;box-shadow:0 4px 0 #0a241d}
+:root[data-theme="dark"] .acc-banner{background:#3a2418;border-color:#7d4a33;color:#f6c9b4}
+:root[data-theme="dark"] .eyebrow{background:#1a4d3e;border-color:#2f6a55;color:#d8efdf;box-shadow:0 3px 0 #0a241d}
+:root[data-theme="dark"] .acc-top-links a,:root[data-theme="dark"] .acc-top-links button{background:#10332a;border-color:#2b5c4b;box-shadow:0 2px 0 #0a241d}
+:root[data-theme="dark"] .acc-top-links a[style]{background:#2f7a5c!important;border-color:#3b8f6d!important;color:#f8f4e6!important}
+:root[data-theme="dark"] .acc-card{background:#10332a;border-color:#2b5c4b;box-shadow:0 5px 0 #0a241d,0 16px 38px #00000033}
+:root[data-theme="dark"] .acc-who img{border-color:#2b5c4b;background:#16463a}
+
+:root[data-theme="dark"] .quota-num{color:#fff9e9}
+:root[data-theme="dark"] .quota-num small{color:#b9d3bd}
+:root[data-theme="dark"] .pip.on{background:#f7f2df;border-color:#f7f2df;color:#1c4436;box-shadow:0 3px 0 #0a241d}
+
+@media(max-width:430px){.acc-top-links{gap:6px}.acc-top-links a,.acc-top-links button{padding:9px 10px;font-size:.84rem;white-space:nowrap}}
+.pay-plan>div:nth-child(2){white-space:nowrap}
+@media(max-width:430px){.pay-plan{padding:13px!important}.pay-plan>div:nth-child(2){font-size:1.4rem!important}}
 </style>
 </head>
 <body>
-<main class="acc-wrap" id="main">
-  <div class="acc-head">
-    <a class="acc-brand" href="./index.html">عَبِّر</a>
-    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="الوضع الغامق">
-      <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-    </button>
-  </div>
+<div class="acc-shell">
+  <header class="acc-top">
+    <a class="acc-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">ع</span> عَبِّر</a>
+    <nav class="acc-top-links">
+      <a href="./account.html" style="background:var(--green-dark);color:#fff9e9;border-color:var(--green-dark)">حسابي</a>
+      <a href="./pay.html">الاشتراك</a>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="تبديل الوضع الليلي">الوضع الليلي</button>
+    </nav>
+  </header>
 
-  <section id="acc-loading" class="acc-card">
-    <div style="display:flex;align-items:center;gap:12px"><span class="acc-spin"></span><p class="acc-muted">بنجيب بيانات حسابك…</p></div>
-  </section>
+  <main id="main">
+    <section id="acc-loading">
+      <p class="acc-lead">بنجهّز حسابك…</p>
+    </section>
 
-  <section id="acc-signin" class="acc-card acc-hidden">
-    <h2>ادخل علشان تشوف حسابك</h2>
-    <p class="acc-muted">بندخل بحساب جوجل بس. مفيش باسورد جديد تحفظه.</p>
-    <div class="acc-actions"><button class="acc-google" id="acc-google" type="button">المتابعة بحساب جوجل</button></div>
-    <p class="acc-fine" id="acc-signin-msg"></p>
-  </section>
+    <section id="acc-signin" class="acc-hero acc-hidden">
+      <div>
+        <p class="eyebrow">حسابك في عَبِّر</p>
+        <h1 class="acc-h1">ابدأ ترجمتك<br>الأولى</h1>
+        <p class="acc-lead">ترجمة واحدة مجانية بعد ما تسجّل بحسابك، واتنين في تطبيق الكمبيوتر والموبايل. من غير كارت، ومن غير ما تسيب الصفحة.</p>
+        <button type="button" id="acc-google" class="google-btn">
+          <span class="gmark" aria-hidden="true"><img src="./art/google-g.png" alt="" width="22" height="22"></span>
+          <span class="glabel"><span>كمّل بحساب جوجل</span><small>ثانية واحدة، وبعدها ترجم</small></span>
+        </button>
+        <p class="acc-note" id="acc-signin-msg"></p>
+      </div>
+      <div class="acc-hero-art">
+        <img class="acc-cast-body" src="./art/cast-account.webp" alt="" width="720" height="720">
+      </div>
+    </section>
 
-  <section id="acc-panel" class="acc-hidden">
-    <div id="acc-banner" class="acc-note acc-hidden"></div>
+    <section id="acc-panel" class="acc-hidden">
+      <div id="acc-banner" class="acc-banner acc-hidden"></div>
 
-    <div class="acc-card">
-      <div class="acc-user">
-        <img class="acc-avatar" id="acc-avatar" alt="" referrerpolicy="no-referrer">
+      <div class="acc-who">
+        <img id="acc-avatar" alt="" referrerpolicy="no-referrer">
         <div>
-          <div class="acc-name" id="acc-name">—</div>
-          <div class="acc-email" id="acc-email">—</div>
+          <div class="acc-who-name" id="acc-name"></div>
+          <div class="acc-who-mail" id="acc-email"></div>
         </div>
       </div>
-      <div class="acc-plan">
-        <div>
-          <div class="acc-muted">خطتك الحالية</div>
-          <div class="acc-plan-name" id="acc-plan-name">—</div>
+
+      <article class="plan-card">
+        <div class="plan-card-top">
+          <div>
+            <p class="plan-sub">خطتك الحالية</p>
+            <h2 class="plan-name" id="acc-plan-name">مجاني</h2>
+          </div>
+          <span class="plan-chip" id="acc-plan-price">مجاني</span>
         </div>
-        <div class="acc-price" id="acc-plan-price"></div>
-      </div>
-      <div class="acc-bars" id="acc-bars"></div>
+        <div class="plan-body">
+          <div id="acc-bars"></div>
+        </div>
+        <div class="plan-foot">
+          <span id="acc-expiry"></span>
+          <span>المراجعة بشر، لحد ١٢ ساعة</span>
+        </div>
+      </article>
+
       <div class="acc-actions">
-        <a class="acc-btn" id="acc-subscribe" href="./pay.html">اشترك أو جدّد</a>
-        <a class="acc-btn ghost" href="./pay.html#receipt">عندي إيصال تحويل</a>
-        <button class="acc-btn ghost" id="acc-signout" type="button">تسجيل الخروج</button>
+        <a class="acc-btn acc-btn-primary" href="./pay.html">اشترك أو جدّد</a>
+        <a class="acc-btn acc-btn-secondary" href="./pay.html#receipt">عندي إيصال تحويل</a>
+        <button type="button" class="acc-btn acc-btn-ghost" id="acc-signout">تسجيل الخروج</button>
       </div>
-      <p class="acc-fine" id="acc-expiry"></p>
-    </div>
-  </section>
-</main>
-
-<script type="module" src="./account.js?v=20261230n"></script>
+    </section>
+  </main>
+</div>
 <script>
-document.getElementById('theme-toggle')?.addEventListener('click',()=>{
-  const d=document.documentElement.dataset.theme==='dark';
-  document.documentElement.dataset.theme=d?'':'dark';
-  try{localStorage.setItem('abber-theme',d?'light':'dark')}catch(e){}
-});
+(function(){
+  var b=document.getElementById('theme-btn');
+  var dark=document.documentElement.dataset.theme==='dark';
+  function paint(){b.textContent=dark?'الوضع النهاري':'الوضع الليلي';}
+  paint();
+  b.addEventListener('click',function(){
+    dark=!dark;
+    document.documentElement.dataset.theme=dark?'dark':'';
+    try{localStorage.setItem('abber-theme',dark?'dark':'light')}catch(e){}
+    paint();
+  });
+})();
 </script>
+
+<script type="module" src="./account.js?v=20261230r"></script>
 </body>
 </html>

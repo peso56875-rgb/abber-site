@@ -47,15 +47,15 @@ const cards = `
           <div class="dl-art" aria-hidden="true">
             <img class="dl-char" src="art/dl-mac.webp" alt="" width="560" height="361" loading="lazy" decoding="async">
           </div>
-          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span><h2>ماك</h2></div>
+          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#m-mac"/></svg></span><h2>ماك</h2></div>
           <dl class="dl-meta">
-            <div><dt>الإصدار</dt><dd>قريب</dd></div>
-            <div><dt>الحجم</dt><dd>قريب</dd></div>
-            <div><dt>الحالة</dt><dd>في الطريق</dd></div>
+            <div><dt>الإصدار</dt><dd>1.3</dd></div>
+            <div><dt>الحجم</dt><dd>270 ميجا</dd></div>
+            <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
           </dl>
-          <p class="dl-note">نفس تجربة ويندوز على أجهزة ماك. هنعلن هنا أول ما تبقى جاهزة.</p>
-          <a class="button button-primary dl-cta is-soon" aria-disabled="true">قريب</a>
-          <p class="dl-alt" aria-hidden="true"></p>
+          <p class="dl-note">التطبيق بيفتح، والزرار الكبير والنسخ بيشتغلوا. تسجيل الصوت من الميكروفون مبني في النسخة لكن لسه ما اتجربش على ماك، فمافيش اختصار كيبورد ولا لصق تلقائي دلوقتي.</p>
+          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3-mac/Abber-macOS-AppleSilicon.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل لماك · Apple Silicon</a>
+          <p class="dl-alt"><a href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3-mac/Abber-macOS-Intel.zip">أجهزة ماك القديمة (Intel) · 276 ميجا</a></p>
         </article>
 `;
 
