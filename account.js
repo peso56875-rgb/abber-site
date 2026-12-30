@@ -20,40 +20,41 @@ function initialBadge(name) {
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-function looksLikeDefault(url) {
-  // صور جوجل الافتراضية خلفية لون واحد وحرف أبيض — بنقيس تباين البكسات.
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      try {
-        const c = document.createElement('canvas');
-        c.width = 32; c.height = 32;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, 32, 32);
-        const d = ctx.getImageData(0, 0, 32, 32).data;
-        const lum = [];
-        for (let i = 0; i < d.length; i += 4) lum.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-        const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
-        const sd = Math.sqrt(lum.reduce((a, b) => a + (b - mean) ** 2, 0) / lum.length);
-        resolve(sd < 26);
-      } catch (e) {
-        // الصورة مش مسموح نقرا بكسلاتها (CORS) — بنرجّع شارة العلامة بدل ما نخمّن.
-        resolve(true);
-      }
-    };
-    img.onerror = () => resolve(true);
-    img.src = url;
-  });
-}
-
-async function setAvatar(url, name) {
+function setAvatar(url, name) {
+  // صور جوجل المولّدة (حرف على خلفية ملوّنة) مش من هويتنا، ومنعرضهاش.
+  // صورة حقيقية بترجع من غير ما نلمسها؛ أي حاجة تانية بتاخد شارة العلامة.
   const img = $('acc-avatar');
   img.classList.remove('acc-hidden');
-  if (!url) { img.src = initialBadge(name); return; }
-  const isDefault = await looksLikeDefault(url);
-  img.src = isDefault ? initialBadge(name) : url;
   img.onerror = () => { img.onerror = null; img.src = initialBadge(name); };
+  if (!url) { img.src = initialBadge(name); return; }
+  const probe = new Image();
+  probe.crossOrigin = 'anonymous';
+  probe.onload = () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(probe, 0, 0, 32, 32);
+      const d = ctx.getImageData(0, 0, 32, 32).data;
+      // صورة جوجل المولّدة: لون واحد مسطح + حرف. الصورة الحقيقية فيها تدرّجات كتير.
+      const buckets = new Set();
+      let top = 0;
+      const counts = new Map();
+      for (let i = 0; i < d.length; i += 4) {
+        const key = (d[i] >> 5) + ',' + (d[i + 1] >> 5) + ',' + (d[i + 2] >> 5);
+        counts.set(key, (counts.get(key) || 0) + 1);
+        buckets.add(key);
+      }
+      for (const v of counts.values()) top = Math.max(top, v);
+      const flatShare = top / (d.length / 4);
+      const generated = buckets.size <= 6 || flatShare > 0.5;
+      img.src = generated ? initialBadge(name) : url;
+    } catch (e) {
+      img.src = initialBadge(name);
+    }
+  };
+  probe.onerror = () => { img.src = initialBadge(name); };
+  probe.src = url;
 }
 
 function show(which) {
