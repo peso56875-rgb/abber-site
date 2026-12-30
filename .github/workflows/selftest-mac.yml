@@ -2,6 +2,10 @@ name: selftest-mac
 
 on:
   workflow_dispatch:
+  push:
+    branches: [desktop]
+    paths:
+      - '.github/workflows/selftest-mac.yml'
 
 jobs:
   selftest:
