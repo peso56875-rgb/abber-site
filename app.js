@@ -469,6 +469,23 @@ if (vocabTeach && vocabCard) {
   };
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
+  // The reply bubble has to land inside the stage arch at every width. Anchoring it to
+  // percentages of the scene box dropped it above the arch on wide screens, onto the plain
+  // page, where a cream bubble on a cream background has nothing to separate it. Measure the
+  // illustration's own viewBox instead, so the bubble keeps one fixed place in the drawing.
+  const ART_W = 650, ART_H = 526;          // .hero-illustration viewBox
+  const ARCH_TOP = 100, ARCH_RIGHT = 592;  // the stage arch inside that viewBox
+  const replyAnchor = (sceneRect, box) => {
+    const art = scene.querySelector('.hero-illustration') || scene;
+    const rect = art.getBoundingClientRect();
+    const k = rect.width / ART_W;
+    const right = rect.left - sceneRect.left + (ARCH_RIGHT - 14) * k;
+    return {
+      left: Math.max(right - box.width, sceneRect.width * 0.05),
+      top: rect.top - sceneRect.top + (ARCH_TOP + 12) * k,
+    };
+  };
+
   function typeWords(text, done) {
     const words = text.split(' ');
     let shown = 0;
@@ -506,9 +523,7 @@ if (vocabTeach && vocabCard) {
       typedText.textContent = english;
       const box = typed.getBoundingClientRect();
       typedText.textContent = '';
-      const right = sceneRect.width * 0.76;
-      const left = Math.max(right - box.width, sceneRect.width * 0.05);
-      const top = sceneRect.height * 0.135;
+      const { left, top } = replyAnchor(sceneRect, box);
       typed.style.left = `${left}px`;
       typed.style.top = `${top}px`;
       const sentW = sent.getBoundingClientRect().width;
@@ -546,9 +561,7 @@ if (vocabTeach && vocabCard) {
       typedText.textContent = english;
       const box = typed.getBoundingClientRect();
       typedText.textContent = '';
-      const right = sceneRect.width * 0.76;
-      const left = Math.max(right - box.width, sceneRect.width * 0.05);
-      const top = sceneRect.height * 0.135;
+      const { left, top } = replyAnchor(sceneRect, box);
       typed.style.left = `${left}px`;
       typed.style.top = `${top}px`;
       const sentW = sent.getBoundingClientRect().width;
