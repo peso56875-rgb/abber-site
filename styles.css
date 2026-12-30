@@ -227,7 +227,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 .install-status { margin-block-start: 12px; color: #dff0d7; font-size: 14px; font-weight: 750; }
 .download-note { display: flex; align-items: flex-start; gap: 7px; margin-block-start: 16px; color: #dce7d6; font-size: 13px; font-weight: 650; line-height: 1.6; }
 .download-note .icon { width: 17px; height: 17px; }
-.phone-scene { position: relative; display: grid; place-items: center; justify-self: center; width: min(100%, 390px); min-height: 300px; aspect-ratio: 1.23; direction: ltr; }
+.phone-scene { position: relative; display: grid; place-items: center; justify-self: center; width: min(100%, 390px); min-width: 0; min-height: 300px; aspect-ratio: 1.23; direction: ltr; }
 .phone-orbit { position: absolute; width: 89%; height: 74%; border: 1px dashed #9fc59d8c; border-radius: 50%; transform: rotate(-22deg); }
 .phone-orbit::after { position: absolute; inset: 9px; border: 1px solid #9fc59d28; border-radius: 50%; content: ''; }
 .phone-mock { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: stretch; width: 167px; height: 286px; padding: 25px 11px 15px; border: 5px solid #133629; border-radius: 28px; background: #f9f2df; color: var(--ink); box-shadow: 8px 8px 0 #83ad8a, 13px 14px 0 #143e32; transform: rotate(-11deg); direction: rtl; }
@@ -369,7 +369,7 @@ figure, p, h1, h2, h3 { margin: 0; }
   .download-copy h2 { font-size: clamp(28px, 8vw, 40px); overflow-wrap: anywhere; }
   .download-copy > p:not(.download-note, .install-status) { margin-inline: auto; font-size: 16px; }
   .download-note { justify-content: center; }
-  .phone-scene { margin-block-start: 11px; }
+  .phone-scene { margin-block-start: 11px; min-height: 0; height: 258px; aspect-ratio: auto; }
   .phone-mock { transform: scale(.86) rotate(-11deg); }
   .phone-sticker { inset-inline-end: 2%; }
   .faq-list summary { padding-inline: 12px; font-size: 15px; }
