@@ -136,10 +136,12 @@ function paintUsers(list) {
     const pro = u.plan_id && u.plan_id !== 'free';
     return `
     <article class="adm-user" data-user="${esc(u.id)}">
-      <div class="adm-who"><b>${esc(u.email || 'من غير بريد')}</b><small>${u.expires_at ? 'بينتهي ' + day(u.expires_at) : 'من غير اشتراك نشط'}</small></div>
-      <span class="adm-plan${(pro || u.is_owner) ? ' is-pro' : ''}">${u.is_owner ? 'صاحب الموقع · مفتوح' : esc(u.plan_name || PLAN[u.plan_id] || u.plan_id)}</span>
-      <div class="adm-meter">${fmt(used)} من ${fmt(quota)} ترجمة الشهر ده<i><s style="width:${pct}%"></s></i></div>
-      <div class="adm-meter adm-trial">تجربة: ${fmt(u.trial_used)}${Number(u.bonus) ? ' · إضافي ' + fmt(u.bonus) : ''}</div>
+      <div class="adm-who"><b>${esc(u.email || 'من غير بريد')}</b><small>${u.is_owner ? 'حساب مستقل · مش تابع لأي خطة' : (u.expires_at ? 'بينتهي ' + day(u.expires_at) : 'من غير اشتراك نشط')}</small></div>
+      <span class="adm-plan${(pro || u.is_owner) ? ' is-pro' : ''}">${u.is_owner ? 'حساب المالك · مفتوح' : esc(u.plan_name || PLAN[u.plan_id] || u.plan_id)}</span>
+      ${u.is_owner
+        ? `<div class="adm-meter adm-owner">مفيش حدود ولا خطة ولا تجربة على الحساب ده</div><div class="adm-meter adm-trial">مش محتاج تجديد ولا اشتراك</div>`
+        : `<div class="adm-meter">${fmt(used)} من ${fmt(quota)} ترجمة الشهر ده<i><s style="width:${pct}%"></s></i></div>
+      <div class="adm-meter adm-trial">تجربة: ${fmt(u.trial_used)}${Number(u.bonus) ? ' · إضافي ' + fmt(u.bonus) : ''}</div>`}
       <div class="adm-acts">${u.is_owner ? '<span class="adm-trial">مش بيتعدّل</span>' : `<button type="button" class="acc-btn acc-btn-secondary" data-edit="${esc(u.id)}">تعديل</button>`}</div>
     </article>`;
   }).join('');
