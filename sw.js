@@ -1,11 +1,11 @@
-const cacheVersion = 'abber-site-v2';
+const cacheVersion = 'abber-site-v3';
 const scope = new URL(self.registration.scope);
 const shell = new URL('./index.html', scope).href;
 const files = [
   './index.html', './styles.css', './app.js', './translation.js', './manifest.webmanifest',
   './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable.png',
-  './hero.svg', './baloo-arabic.woff2', './fustat-arabic.woff2',
-  './fustat-latin.woff2', './manrope-latin.woff2',
+  './hero.svg', './baloo-arabic.woff2', './baloo-latin.woff2',
+  './fustat-arabic.woff2', './fustat-latin.woff2',
 ].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
