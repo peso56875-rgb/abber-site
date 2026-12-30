@@ -882,3 +882,36 @@ figure, p, h1, h2, h3 { margin: 0; }
 .dl-hero .eyebrow { padding: 7px 13px; border: 1px solid #d8e3d3; border-radius: 999px; background: #eef4e8; }
 :root[data-theme="dark"] .dl-hero .eyebrow { border-color: #2f6a55; background: var(--d-raise); color: #dff0d7; }
 .footer-dot { font-size: .5em; }
+
+/* --- footer stage: the cast gets the hero's coded bubbles and chips --- */
+.footer-cast { position: relative; }
+.footer-bubble, .footer-chip {
+  position: absolute; z-index: 3; display: inline-grid; place-items: center; white-space: nowrap;
+  color: #22322b; background: #fff9e4; border: 2px solid #234c3b; border-radius: 20px;
+  font-family: var(--display); font-weight: 800; font-size: clamp(13px, 1.5vw, 22px); line-height: 1.1;
+  padding: .16em .6em .24em; box-shadow: 0 3px 0 #0b282080;
+  transform: rotate(var(--angle, 0deg)); animation: drift 4.6s ease-in-out infinite;
+}
+.footer-bubble::after {
+  content: ''; position: absolute; width: 10px; height: 11px; bottom: -7px;
+  transform: skew(-13deg) rotate(44deg); border-bottom: 2px solid #234c3b; border-right: 2px solid #234c3b; background: inherit;
+}
+.footer-bubble-ar {
+  left: 0; top: 15.6%; width: 22%; height: 20.6%; padding: 0; border-radius: 16px;
+  font-size: clamp(11px, 1.32vw, 20px); direction: rtl; --angle: -3deg;
+}
+.footer-bubble-ar::after { left: 20%; bottom: -6px; width: 9px; height: 10px; }
+.footer-bubble-en { right: 1%; top: 1%; --angle: 8deg; background: #ffead1; font-family: var(--latin); animation-delay: -1.5s; }
+.footer-bubble-en::after { right: 30%; }
+.footer-chip {
+  right: 1%; bottom: 15%; grid-auto-flow: column; gap: 6px; padding: 6px 11px; border-radius: 99px; border-width: 1px;
+  color: #21533e; background: #f7f8e9; border-color: #b5cbb6; box-shadow: 0 3px 0 #0b282066;
+  font-family: var(--latin); font-weight: 800; font-size: clamp(10px, 1.05vw, 14px); line-height: 1; --angle: -5deg; animation-delay: -.8s;
+}
+.footer-chip .icon { width: 12px; height: 12px; }
+@media (max-width: 900px) {
+  .footer-bubble, .footer-chip { font-size: 12px; }
+  .footer-chip { font-size: 10px; }
+  .footer-bubble-en { right: 0; top: 0; }
+  .footer-chip { right: 0; bottom: 12%; }
+}
