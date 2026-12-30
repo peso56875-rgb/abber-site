@@ -15,7 +15,10 @@ jobs:
         include:
           - runner: macos-15-intel
             artifact: Abber-mac-x64
-            source_run: '52707381416'
+            source_run: '52711972903'
+          - runner: macos-latest
+            artifact: Abber-mac-arm64
+            source_run: '52711972903'
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/download-artifact@v4
