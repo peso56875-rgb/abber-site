@@ -1,4 +1,31 @@
-import { hasArabic, translateOnDevice, translateExternally } from './translation.js?v=20261230s';
+import { hasArabic, translateOnDevice, translateExternally } from './translation.js?v=20261230t';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const sb = createClient('https://qcuwewlgadtfssqpaqxw.supabase.co', 'sb_publishable_SPgffKCgUlyj8AIQ3DM36w_bSg21BLl', {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+/* Trial gate: the database decides, the page only reports it. */
+async function ensureAccess(chars) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    announce('سجّل بحساب جوجل الأول علشان تترجم — من صفحة «حسابي».', 'error');
+    return false;
+  }
+  const { data: st } = await sb.rpc('trial_state', { p_surface: 'web' });
+  if (!st || !st.allowed) {
+    announce(st && st.subscribed
+      ? 'خلصت ترجمات خطتك. اشترك من صفحة «الاشتراك» علشان تكمّل.'
+      : 'خلصت ترجمتك المجانية. اشترك من صفحة «الاشتراك» علشان تكمّل.', 'error');
+    return false;
+  }
+  const { error } = await sb.rpc('consume_translation', { p_surface: 'web', p_chars: chars });
+  if (error) {
+    announce('خلصت ترجماتك المتاحة. اشترك من صفحة «الاشتراك» علشان تكمّل.', 'error');
+    return false;
+  }
+  return true;
+}
 
 const greetings = [
   ['أهلاً!', 'Hello!'],
@@ -158,6 +185,8 @@ async function runTranslation() {
     announce('ده مثال جاهز. جرّب جملة من عندك!');
     return;
   }
+
+  if (!(await ensureAccess(text.length))) { refreshControls(); return; }
 
   const controller = new AbortController();
   const { signal } = controller;
