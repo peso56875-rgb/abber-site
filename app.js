@@ -523,14 +523,20 @@ if (vocabTeach && vocabCard) {
     }
 
     later(() => {
-      const dx = (endRect.left - startRect.left) + (endRect.width - startRect.width) / 2;
-      const dy = (endRect.top - startRect.top) + (endRect.height - startRect.height) / 2;
-      bubble.style.transform = `translate(${dx}px, ${dy}px) scale(.72)`;
+      // land the travelling bubble exactly where the reply bubble sits: right edges
+      // aligned and vertical centres matched, measured on the bubble before scaling
+      const scale = .72;
+      const box = bubble.getBoundingClientRect();
+      const renderedLeft = endRect.right - box.width * scale;
+      const renderedTop = endRect.top + endRect.height / 2 - (box.height * scale) / 2;
+      const dx = renderedLeft - box.left - (box.width * (1 - scale)) / 2;
+      const dy = renderedTop - box.top - (box.height * (1 - scale)) / 2;
+      bubble.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      enBubble.style.opacity = '0';
     }, 1500);
 
     later(() => {
       bubble.style.opacity = '0';
-      enBubble.style.opacity = '0';
     }, 2450);
 
     later(() => {
@@ -556,8 +562,12 @@ if (vocabTeach && vocabCard) {
     later(() => {
       sent.classList.remove('is-on');
       typed.classList.remove('is-on');
-      enBubble.style.opacity = '1';
-      arBubble.style.opacity = '1';
+      // wait for the reply bubble to fade out before the greeting comes back,
+      // otherwise the two crossfade over each other
+      later(() => {
+        enBubble.style.opacity = '1';
+        arBubble.style.opacity = '1';
+      }, 380);
       index += 1;
     }, 6400);
     later(cycle, 7200);
@@ -565,6 +575,100 @@ if (vocabTeach && vocabCard) {
 
   if (document.readyState === 'complete') setTimeout(cycle, 1400);
   else window.addEventListener('load', () => setTimeout(cycle, 1400), { once: true });
+})();
+
+/* laptop scene: the dictation loop plays inside the laptop screen, only while
+   the band is on screen, so it costs nothing during page load or in the hero */
+(function () {
+  const ui = document.querySelector('.desk-ui');
+  const stage = document.querySelector('.desk-stage');
+  if (!ui || !stage) return;
+  const srcText = ui.querySelector('.desk-src-text');
+  const outText = ui.querySelector('.desk-out-text');
+  const ok = ui.querySelector('.desk-ok');
+  if (!srcText || !outText || !ok) return;
+
+  const pairs = [
+    ['الاجتماع اتأجل لبكرة', 'The meeting moved to tomorrow.'],
+    ['ابعتها على الميل', 'Send it by email.'],
+    ['محتاج النسخة النهائية', 'I need the final version.'],
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let token = 0;
+  let running = false;
+  let reactTimer = null;
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  if (reduce) {
+    srcText.textContent = pairs[0][0];
+    outText.textContent = pairs[0][1];
+    ui.classList.add('is-out');
+    ok.classList.add('is-on');
+    return;
+  }
+
+  function react() {
+    stage.classList.remove('is-react');
+    void stage.offsetHeight;
+    stage.classList.add('is-react');
+    clearTimeout(reactTimer);
+    reactTimer = setTimeout(() => stage.classList.remove('is-react'), 620);
+  }
+
+  async function loop(mine) {
+    while (running && mine === token) {
+      const pair = pairs[index % pairs.length];
+      const words = pair[0].split(' ');
+      ui.classList.remove('is-out');
+      ok.classList.remove('is-on');
+      srcText.textContent = '';
+      ui.classList.add('is-typing');
+      for (let i = 0; i < words.length; i += 1) {
+        if (!running || mine !== token) return;
+        srcText.textContent = words.slice(0, i + 1).join(' ');
+        await wait(150);
+      }
+      if (!running || mine !== token) return;
+      await wait(680);
+      if (!running || mine !== token) return;
+      outText.textContent = pair[1];
+      ui.classList.remove('is-typing');
+      ui.classList.add('is-out');
+      await wait(430);
+      if (!running || mine !== token) return;
+      ok.classList.add('is-on');
+      react();
+      await wait(1850);
+      if (!running || mine !== token) return;
+      ui.classList.remove('is-out');
+      ok.classList.remove('is-on');
+      await wait(340);
+      index += 1;
+    }
+  }
+
+  const band = document.querySelector('#desk') || stage;
+  const start = () => {
+    if (running) return;
+    running = true;
+    token += 1;
+    loop(token);
+  };
+  const stop = () => {
+    running = false;
+    stage.classList.remove('is-react');
+  };
+
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+  }, { threshold: 0.2 });
+  io.observe(band);
 })();
 
 /* --- theme toggle: light cream by default, dark green on request --- */

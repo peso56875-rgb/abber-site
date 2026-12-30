@@ -17,8 +17,9 @@
   <link rel="preload" href="./fustat-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('abber-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-  <link rel="stylesheet" href="./styles.css?v=20261230a">
-  <script type="module" src="./app.js?v=20261230a"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261230b">
+  <script type="module" src="./app.js?v=20261230b"></script>
+  <script type="module" src="./downloads-cards.js?v=20261230b"></script>
 </head>
 <body id="top">
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -298,8 +299,16 @@
           </ul>
         </div>
         <div class="desk-stage">
-          <img class="desk-art" src="art/laptop-scene.webp" alt="شخصية عَبِّر قاعدة على لابتوب مكتوب على شاشته عَبِّر." width="860" height="736" loading="lazy" decoding="async">
-          <span class="desk-screen" aria-hidden="true"><span class="desk-line"><span class="desk-brand">عَبِّر<span class="desk-dot">.</span></span></span></span>
+          <div class="desk-float">
+            <img class="desk-art" src="art/laptop-scene.webp" alt="شخصية عَبِّر قاعدة قدام لابتوب، وعلى الشاشة جملة عربي وترجمتها بالإنجليزي." width="860" height="736" loading="lazy" decoding="async">
+            <span class="desk-screen" aria-hidden="true">
+              <span class="desk-ui">
+                <span class="desk-src"><span class="desk-src-text"></span><span class="desk-caret"></span></span>
+                <span class="desk-out"><span class="desk-out-text"></span></span>
+                <span class="desk-ok"></span>
+              </span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -412,6 +421,17 @@
         <details name="faq"><summary>هل لازم أتكلم بالفصحى؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>لأ. جرّب المصري، الخليجي، الشامي أو المغاربي. دقة الإملاء بتعتمد على اللغة اللي متصفحك بيدعمها وطريقة النطق. لو كلمة اتسمعت غلط، تقدر تعدّلها قبل الترجمة.</p></details>
         <details name="faq"><summary>أعمل إيه لو الميكروفون ما اشتغلش؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>افتح الصفحة في تبويب مستقل وراجع إذن الميكروفون. لو المتصفح مش بيدعم الإملاء، اكتب النص في خانة العربي أو استخدم الإملاء من كيبورد جهازك وبعدين اضغط «ترجم النص».</p></details>
         <details name="faq"><summary>بيحصل إيه لكلامي لما أترجمه؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. متصفحك بيتولّى التعرف على الصوت. بنستخدم الترجمة المدمجة في المتصفح لو متاحة؛ لو مش متاحة بنطلب إذنك قبل إرسال النص لخدمة MyMemory. <button class="text-button" type="button" data-privacy>تفاصيل الخصوصية</button></p></details>
+      </div>
+    </section>
+
+    <section class="shell section home-dl" aria-labelledby="home-dl-title">
+      <div class="section-heading">
+        <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> التنزيل</span>
+        <h2 id="home-dl-title">خد عَبِّر <span class="green-word">معاك.</span></h2>
+        <p>أندرويد جاهز النهاردة، وويندوز وماك بيتبنوا. نفس النسخ اللي في صفحة التنزيل.</p>
+      </div>
+      <div class="dl-grid" data-download-cards aria-label="النسخ المتاحة">
+        <noscript><p><a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.4/abber-1.4.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل APK</a></p></noscript>
       </div>
     </section>
   </main>

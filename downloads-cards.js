@@ -1,0 +1,47 @@
+/* One source for the three platform cards. Both downloads.html and the home
+   page render this block, so the two places cannot drift apart. */
+const cards = `
+        <article class="dl-card">
+          <div class="dl-art" aria-hidden="true">
+            <img class="dl-char" src="art/dl-android.webp" alt="" width="520" height="536" loading="lazy" decoding="async">
+          </div>
+          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg></span><h2>أندرويد</h2></div>
+          <dl class="dl-meta">
+            <div><dt>الإصدار</dt><dd>1.4</dd></div>
+            <div><dt>الحجم</dt><dd>510 كيلوبايت</dd></div>
+            <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
+          </dl>
+          <p class="dl-note">كيبورد كامل بالعربي، بالإيموجي والاقتراحات، وبتحويل الكلام العربي لإنجليزي في نفس المكان.</p>
+          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.4/abber-1.4.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل APK</a>
+        </article>
+        <article class="dl-card">
+          <div class="dl-art" aria-hidden="true">
+            <img class="dl-char" src="art/dl-windows.webp" alt="" width="560" height="392" loading="lazy" decoding="async">
+          </div>
+          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span><h2>ويندوز</h2></div>
+          <dl class="dl-meta">
+            <div><dt>الإصدار</dt><dd>قريب</dd></div>
+            <div><dt>الحجم</dt><dd>قريب</dd></div>
+            <div><dt>الحالة</dt><dd>في الطريق</dd></div>
+          </dl>
+          <p class="dl-note">النسخة المكتبية بتشتغل على الجهاز، وبتحوّل كلامك من غير ما تفتح المتصفح.</p>
+          <a class="button button-primary dl-cta is-soon" aria-disabled="true">قريب</a>
+        </article>
+        <article class="dl-card">
+          <div class="dl-art" aria-hidden="true">
+            <img class="dl-char" src="art/dl-mac.webp" alt="" width="560" height="361" loading="lazy" decoding="async">
+          </div>
+          <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span><h2>ماك</h2></div>
+          <dl class="dl-meta">
+            <div><dt>الإصدار</dt><dd>قريب</dd></div>
+            <div><dt>الحجم</dt><dd>قريب</dd></div>
+            <div><dt>الحالة</dt><dd>في الطريق</dd></div>
+          </dl>
+          <p class="dl-note">نفس تجربة ويندوز على أجهزة ماك. هنعلن هنا أول ما تبقى جاهزة.</p>
+          <a class="button button-primary dl-cta is-soon" aria-disabled="true">قريب</a>
+        </article>
+`;
+
+document.querySelectorAll('[data-download-cards]').forEach((host) => {
+  host.innerHTML = cards;
+});
