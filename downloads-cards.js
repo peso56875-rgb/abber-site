@@ -26,6 +26,7 @@ const cards = `
           </dl>
           <p class="dl-note">النسخة المكتبية بتشتغل على الجهاز، وبتحوّل كلامك من غير ما تفتح المتصفح.</p>
           <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-Windows-1.2-Full.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل للويندوز</a>
+          <p class="dl-alt"><a href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-Windows-1.2-Lite.zip">فيه نسخة خفيفة · 100 ميجا</a></p>
         </article>
         <article class="dl-card">
           <div class="dl-art" aria-hidden="true">
@@ -39,6 +40,7 @@ const cards = `
           </dl>
           <p class="dl-note">ملف AppImage واحد بيشتغل على معظم التوزيعات من غير تثبيت.</p>
           <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-1.2-x86_64.AppImage"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل AppImage</a>
+          <p class="dl-alt"><a href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.2/Abber-1.2-x86_64-Lite.AppImage">فيه نسخة خفيفة · 113 ميجا</a></p>
         </article>
         <article class="dl-card">
           <div class="dl-art" aria-hidden="true">
