@@ -1,0 +1,67 @@
+name: build-mac
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop]
+    paths: ['desktop-app/**', '.github/workflows/build-mac.yml']
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: desktop-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build whisper.cpp (whisper-cli) for macOS
+        run: |
+          git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
+          cmake -S /tmp/whisper.cpp -B /tmp/build-whisper -DCMAKE_BUILD_TYPE=Release \
+            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DGGML_NATIVE=OFF
+          cmake --build /tmp/build-whisper --target whisper-cli -j 4
+          mkdir -p out/engine
+          cp /tmp/build-whisper/bin/whisper-cli out/engine/whisper-cli
+          file out/engine/whisper-cli
+
+      - name: Build the macOS helper (CGEventTap + paste)
+        run: |
+          mkdir -p out/native
+          clang -O2 -o out/native/abber-native mac/abber-native-mac.c \
+            -framework ApplicationServices -framework Carbon
+          file out/native/abber-native
+
+      - name: Assemble the .app
+        run: |
+          set -e
+          curl -sL -o /tmp/electron-mac.zip https://github.com/electron/electron/releases/download/v33.4.11/electron-v33.4.11-macos-universal.zip
+          unzip -q /tmp/electron-mac.zip -d /tmp/electron-mac
+          APP=/tmp/Abber.app
+          cp -R /tmp/electron-mac/Electron.app "$APP"
+          rm -f "$APP/Contents/Resources/default_app.asar"
+          mkdir -p "$APP/Contents/Resources/app"
+          rsync -a --exclude node_modules --exclude 'engine/linux' --exclude models ./ "$APP/Contents/Resources/app/"
+          cp out/engine/whisper-cli "$APP/Contents/Resources/app/engine/whisper-cli"
+          cp out/native/abber-native "$APP/Contents/Resources/app/native/abber-native"
+          chmod +x "$APP/Contents/Resources/app/engine/whisper-cli" "$APP/Contents/Resources/app/native/abber-native"
+          curl -sL -o "$APP/Contents/Resources/app/models/ggml-small-q5_1.bin" \
+            https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin
+          plutil -replace CFBundleName -string "Abber" "$APP/Contents/Info.plist"
+          plutil -replace CFBundleDisplayName -string "عبّر" "$APP/Contents/Info.plist"
+          plutil -replace CFBundleIdentifier -string "com.peso.abber" "$APP/Contents/Info.plist"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" Abber-mac.zip
+          ls -la Abber-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abber-mac
+          path: desktop-app/Abber-mac.zip
+          if-no-files-found: error
+
+      - name: Attach to release (when a tag triggered this)
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Abber-mac.zip

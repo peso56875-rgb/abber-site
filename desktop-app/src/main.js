@@ -9,6 +9,8 @@ const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const IS_WIN = process.platform === 'win32';
+const IS_MAC = process.platform === 'darwin';
+const IS_LINUX = process.platform === 'linux';
 const NATIVE = path.join(ROOT, 'native', IS_WIN ? 'abber-native.exe' : 'abber-native');
 const ENGINE = IS_WIN ? path.join(ROOT, 'engine', 'whisper-cli.exe') : path.join(ROOT, 'engine', 'linux', 'whisper-cli');
 const MODEL_NAME = 'ggml-small-q5_1.bin';
@@ -34,6 +36,14 @@ const HOTKEYS = {
   'Alt+Space': { keys: [18, 32], label: 'Alt + Space' },
   'F8': { keys: [119], label: 'F8' }
 };
+
+/* على الماك الهوك بيرجع keyCodes بتاعة كوارتز، مش VK بتاعة ويندوز */
+const MAC_KEYCODES = { 17: 59, 18: 58, 16: 56, 32: 49, 119: 100 };
+
+function platformKeys(keys) {
+  if (!IS_MAC) return keys;
+  return keys.map((code) => MAC_KEYCODES[code] || code);
+}
 
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 let settingsPath = '';
@@ -312,7 +322,7 @@ function notifyTrayOnce() {
 /* ---------- native helpers ---------- */
 
 function getForegroundHwnd() {
-  if (!IS_WIN || !fs.existsSync(NATIVE)) return 0;
+  if (!(IS_WIN || IS_MAC) || !fs.existsSync(NATIVE)) return 0;
   try {
     const result = spawnSync(NATIVE, ['getfg'], { timeout: 2000, encoding: 'utf8' });
     const value = parseInt(String(result.stdout || '').trim(), 10);
@@ -334,8 +344,12 @@ function ourHwnd() {
 }
 
 function pasteInto(hwnd) {
-  if (!IS_WIN || !fs.existsSync(NATIVE)) return false;
+  if (!(IS_WIN || IS_MAC) || !fs.existsSync(NATIVE)) return false;
   try {
+    if (IS_MAC && hwnd) {
+      const script = 'tell application "System Events" to set frontmost of (first process whose unix id is ' + Number(hwnd) + ') to true';
+      spawn('/usr/bin/osascript', ['-e', script], { stdio: 'ignore' }).on('error', () => {});
+    }
     const child = spawn(NATIVE, ['paste', String(hwnd)], { stdio: 'ignore', windowsHide: true });
     child.on('error', () => {});
     return true;
@@ -345,7 +359,7 @@ function pasteInto(hwnd) {
 }
 
 function startKeyListener() {
-  if (!IS_WIN || !fs.existsSync(NATIVE)) return;
+  if (!(IS_WIN || IS_MAC) || !fs.existsSync(NATIVE)) return;
   stopKeyListener();
   keyReady = false;
   try {
@@ -392,7 +406,7 @@ function stopKeyListener() {
 
 function comboKeys() {
   const combo = HOTKEYS[settings.hotkey] || HOTKEYS['Ctrl+Alt'];
-  return combo.keys;
+  return platformKeys(combo.keys);
 }
 
 function handleKeyDown(code) {
@@ -421,7 +435,7 @@ function startRecording(source) {
     return { ok: false, reason: 'no-model' };
   }
   recording = true;
-  targetHwnd = IS_WIN ? getForegroundHwnd() : 0;
+  targetHwnd = (IS_WIN || IS_MAC) ? getForegroundHwnd() : 0;
   showOverlay({ state: 'recording' });
   send(captureWindow, 'capture:start');
   uiEvent({ type: 'recording', recording: true, source: source || 'button' });
@@ -510,7 +524,7 @@ async function handleAudio(payload) {
 }
 
 function shouldPaste() {
-  if (!settings.autoPaste || !IS_WIN) return false;
+  if (!settings.autoPaste || !(IS_WIN || IS_MAC)) return false;
   if (!targetHwnd) return false;
   if (targetHwnd === ourHwnd()) return false;
   return true;
