@@ -14,7 +14,6 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="preload" href="./baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fustat-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('abber-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <link rel="stylesheet" href="./styles.css">
@@ -299,7 +298,7 @@
         </div>
         <div class="desk-stage">
           <img class="desk-art" src="art/laptop-scene.webp" alt="شخصية عَبِّر قاعدة على لابتوب مكتوب على شاشته عَبِّر." width="860" height="736" loading="lazy" decoding="async">
-          <span class="desk-screen" aria-hidden="true"><span class="desk-line"><span class="desk-brand">عَبِّر<span class="desk-dot">.</span></span><span class="desk-caret"></span></span></span>
+          <span class="desk-screen" aria-hidden="true"><span class="desk-line"><span class="desk-brand">عَبِّر<span class="desk-dot">.</span></span></span></span>
         </div>
       </div>
     </section>
@@ -335,21 +334,21 @@
     <section class="shell section vocab-section" id="vocab" aria-labelledby="vocab-title">
       <div class="section-heading">
         <span class="eyebrow section-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> المفردات</span>
-        <h2 id="vocab-title">اسم مشروعك، <span class="green-word">مش كلمة غريبة.</span></h2>
-        <p>أي أداة إملاء عادية هتسمع «بوص» وتكتبها boss. عَبِّر بيتعلم منك مرة واحدة، وبعدها بيفرّق بين مشروعك وبين مديرك.</p>
+        <h2 id="vocab-title">أسماء شغلك، <span class="green-word">مش كلمات غريبة.</span></h2>
+        <p>آخر مرة قلت «ارفع التحديث على الريدس» طلعت the reds. عَبِّر بيتعلم منك مرة واحدة، وبعدها يفرّق بين الكاش وبين الألوان.</p>
       </div>
       <div class="vocab-grid">
         <div class="vocab-card">
           <div class="vocab-head"><span>كلمة جديدة</span><span class="vocab-badge">خطوة واحدة</span></div>
-          <div class="vocab-row"><span class="vocab-k">سمعها</span><span class="vocab-chip" dir="ltr">boss</span></div>
-          <div class="vocab-row"><span class="vocab-k">المفروض تكون</span><span class="vocab-target" dir="ltr">BAUS</span></div>
-          <div class="vocab-row"><span class="vocab-k">السياق</span><span class="vocab-context" dir="ltr">business-analytics-ui-service</span></div>
+          <div class="vocab-row"><span class="vocab-k">سمعها</span><span class="vocab-chip" dir="ltr">the reds</span></div>
+          <div class="vocab-row"><span class="vocab-k">المفروض تكون</span><span class="vocab-target" dir="ltr">Redis</span></div>
+          <div class="vocab-row"><span class="vocab-k">السياق</span><span class="vocab-context" dir="ltr">redis-cache-cluster</span></div>
           <button class="button button-primary vocab-button" type="button" id="vocab-teach">علّمه الكلمة</button>
-          <p class="vocab-learned" id="vocab-learned" role="status">اتعلمها. من دلوقتي «بوص» في الشغل بتتكتب BAUS.</p>
+          <p class="vocab-learned" id="vocab-learned" role="status">اتعلمها. من دلوقتي «الريدس» في الشغل بتتكتب Redis.</p>
         </div>
         <ul class="vocab-points">
           <li><strong>بيتعلم منك، مش من القاموس.</strong> أسماء المشاريع والاختصارات اللي بتنطقها كل يوم بتتحفظ بسياقها.</li>
-          <li><strong>بيفرّق بالسياق.</strong> «بوص» في الاجتماع حاجة، و«بوص» في الشغل حاجة تانية خالص.</li>
+          <li><strong>بيفرّق بالسياق.</strong> «الريدس» في الشغل اسم خدمة، وبره الشغل مجرد لون.</li>
           <li><strong>من غير إعدادات.</strong> تقوله مرة، ويرجع يستخدمها لوحده في كل مرة.</li>
         </ul>
       </div>
@@ -422,11 +421,13 @@
       <div class="footer-cast" aria-hidden="true">
         <div class="cast-pair">
           <span class="cast cast-pencil">
-            <img class="cast-body" src="art/cast-pencil.webp" alt="" width="340" height="549" loading="lazy" decoding="async">
+            <img class="cast-body cast-body-light" src="art/cast-pencil.webp" alt="" width="340" height="549" loading="lazy" decoding="async">
+          <img class="cast-body cast-body-dark" src="art/cast-pencil-dark.webp" alt="" width="340" height="549" loading="lazy" decoding="async">
             <img class="cast-blink" src="art/cast-pencil-blink.webp" alt="" width="90" height="58" loading="lazy" decoding="async">
           </span>
           <span class="cast cast-key">
-            <img class="cast-body" src="art/cast-key.webp" alt="" width="404" height="406" loading="lazy" decoding="async">
+            <img class="cast-body cast-body-light" src="art/cast-key.webp" alt="" width="404" height="406" loading="lazy" decoding="async">
+          <img class="cast-body cast-body-dark" src="art/cast-key-dark.webp" alt="" width="404" height="406" loading="lazy" decoding="async">
             <img class="cast-blink" src="art/cast-key-blink.webp" alt="" width="104" height="64" loading="lazy" decoding="async">
           </span>
         </div>
@@ -471,7 +472,7 @@
         <a class="social-btn" role="listitem" href="https://www.linkedin.com/in/mohamed-abdelhamid-mohamed-4975a1333/" target="_blank" rel="noopener noreferrer" aria-label="لينكد إن" title="لينكد إن"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
       </div>
       <a class="footer-dev" href="https://peso-is-here.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <span class="footer-dev-mark" aria-hidden="true">P</span>
+        <span class="footer-dev-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6 4.55 13.15a4.62 4.62 0 1 1 6.53-6.53L12 7.53l.92-.91a4.62 4.62 0 1 1 6.53 6.53Z" fill="#c8593c"/></svg></span>
         <span class="footer-dev-text"><span class="footer-dev-kicker">Developed by</span> Peso</span>
       </a>
     </div>
