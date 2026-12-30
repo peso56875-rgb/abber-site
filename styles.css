@@ -364,7 +364,9 @@ figure, p, h1, h2, h3 { margin: 0; }
   .steps { grid-template-columns: 1fr; gap: 13px; }
   .step { min-height: 0; padding: 19px; }
   .download-section { padding-block-end: 17px; }
-  .download-panel { grid-template-columns: 1fr; padding: 24px 18px 11px; border-radius: 20px; text-align: center; }
+  .download-panel { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 11px; border-radius: 20px; text-align: center; }
+  .download-copy { min-width: 0; }
+  .download-copy h2 { font-size: clamp(28px, 8vw, 40px); overflow-wrap: anywhere; }
   .download-copy > p:not(.download-note, .install-status) { margin-inline: auto; font-size: 16px; }
   .download-note { justify-content: center; }
   .phone-scene { margin-block-start: 11px; }
@@ -530,4 +532,18 @@ figure, p, h1, h2, h3 { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .narr-bubble, .narr-typed, .narr-sent { transition: opacity .2s ease; }
   .narr-caret { animation: none; }
+}
+
+/* --- Android app download (real APK release) --- */
+.button-ghost { background: transparent; color: var(--ink); border-color: #cfd6c8; box-shadow: none; }
+.button-ghost:not(:disabled):hover { background: #eef3e7; border-color: #a8bfa9; }
+.button-outline { color: #eaf3e2; background: transparent; border-color: #6f9182; box-shadow: none; }
+.button-outline:not(:disabled):hover { background: #2a5b4a; border-color: #8fb3a0; }
+.apk-note { margin-block-start: 9px; color: var(--muted-soft); font-size: 12.5px; font-weight: 650; }
+.apk-note-dark { color: #c7d8c6; }
+.download-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.download-actions .button { min-height: 50px; }
+@media (max-width: 650px) {
+  .download-actions { justify-content: center; }
+  .apk-note { text-align: center; }
 }
