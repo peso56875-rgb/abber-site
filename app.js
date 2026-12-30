@@ -600,3 +600,29 @@ if (vocabTeach && vocabCard) {
   if (document.readyState === 'complete') setTimeout(cycle, 1400);
   else window.addEventListener('load', () => setTimeout(cycle, 1400), { once: true });
 })();
+
+/* --- theme toggle: light cream by default, dark green on request --- */
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('#theme-toggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'الوضع الفاتح' : 'الوضع الغامق');
+    }
+    if (meta) meta.setAttribute('content', dark ? '#16463a' : '#faf7ee');
+  };
+
+  toggle?.addEventListener('click', () => {
+    const dark = root.dataset.theme === 'dark';
+    if (dark) root.removeAttribute('data-theme');
+    else root.dataset.theme = 'dark';
+    try { localStorage.setItem('abber-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    sync();
+  });
+
+  sync();
+})();
