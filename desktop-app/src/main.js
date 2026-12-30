@@ -12,7 +12,16 @@ const IS_WIN = process.platform === 'win32';
 const IS_MAC = process.platform === 'darwin';
 const IS_LINUX = process.platform === 'linux';
 const NATIVE = path.join(ROOT, 'native', IS_WIN ? 'abber-native.exe' : 'abber-native');
-const ENGINE = IS_WIN ? path.join(ROOT, 'engine', 'whisper-cli.exe') : path.join(ROOT, 'engine', 'linux', 'whisper-cli');
+function pickEngine() {
+  const candidates = IS_WIN
+    ? [path.join(ROOT, 'engine', 'whisper-cli.exe')]
+    : [path.join(ROOT, 'engine', 'whisper-cli'), path.join(ROOT, 'engine', 'linux', 'whisper-cli')];
+  for (const candidate of candidates) {
+    try { if (fs.existsSync(candidate)) return candidate; } catch (err) { /* ignore */ }
+  }
+  return candidates[0];
+}
+const ENGINE = pickEngine();
 const MODEL_NAME = 'ggml-small-q5_1.bin';
 const BUNDLED_MODEL = path.join(ROOT, 'models', MODEL_NAME);
 const MODEL_URL = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/' + MODEL_NAME;
