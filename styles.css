@@ -890,3 +890,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 .cast-say { position: absolute; z-index: 3; right: 1%; top: -14%; padding: .16em .6em .24em; border: 2px solid #2a513f; border-radius: 16px; background: #fff9e4; color: #1c4436; font: 800 8.4cqw/1.15 var(--display); box-shadow: 0 3px 0 #91ad88; transform: rotate(-4deg); pointer-events: none; }
 .cast-say::after { content: ""; position: absolute; bottom: -8px; left: 16%; width: 11px; height: 11px; background: #fff9e4; border-right: 2px solid #2a513f; border-bottom: 2px solid #2a513f; transform: rotate(45deg); }
 :root[data-theme="dark"] .cast-word, :root[data-theme="dark"] .cast-say { color: #1c4436; }
+
+/* Mac not shipped yet: the CTA is a label, not a link */
+.dl-soon{cursor:default;opacity:.55;box-shadow:none;pointer-events:none}
+.footer-soon{color:#7d8c7f}

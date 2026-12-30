@@ -43,19 +43,19 @@ const cards = `
           <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3/Abber-1.3-x86_64.AppImage"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل AppImage</a>
           <p class="dl-alt"><a href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3/Abber-1.3-x86_64-Lite.AppImage">فيه نسخة خفيفة · 113 ميجا</a></p>
         </article>
-        <article class="dl-card">
+        <article class="dl-card" id="mac">
           <div class="dl-art" aria-hidden="true">
             <img class="dl-char" src="art/dl-mac.webp" alt="" width="560" height="361" loading="lazy" decoding="async">
           </div>
           <div class="dl-card-head"><span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#m-mac"/></svg></span><h2>ماك</h2></div>
           <dl class="dl-meta">
-            <div><dt>الإصدار</dt><dd>1.3</dd></div>
-            <div><dt>الحجم</dt><dd>270 ميجا</dd></div>
-            <div><dt>الحالة</dt><dd>متاح للتنزيل</dd></div>
+            <div><dt>الإصدار</dt><dd>—</dd></div>
+            <div><dt>الحجم</dt><dd>—</dd></div>
+            <div><dt>الحالة</dt><dd>لسه بيتبنى</dd></div>
           </dl>
-          <p class="dl-note">التطبيق بيفتح، والزرار الكبير والنسخ بيشتغلوا. تسجيل الصوت من الميكروفون مبني في النسخة لكن لسه ما اتجربش على ماك، فمافيش اختصار كيبورد ولا لصق تلقائي دلوقتي.</p>
-          <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3-mac/Abber-macOS-AppleSilicon.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل لماك · Apple Silicon</a>
-          <p class="dl-alt"><a href="https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3-mac/Abber-macOS-Intel.zip">أجهزة ماك القديمة (Intel) · 276 ميجا</a></p>
+          <p class="dl-note">نسخة ماك لسه بتتظبط. الإصدار اللي نزل مش شغال صح، فمش بننزّله لحد ما يتصلّح. أندرويد وويندوز ولينكس شغالين النهاردة.</p>
+          <span class="button button-primary dl-cta dl-soon" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>ماك لسه بيتبنى</span>
+          <p class="dl-alt">هنعلن هنا أول ما النسخة تشتغل.</p>
         </article>
 `;
 

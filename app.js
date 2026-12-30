@@ -1,4 +1,4 @@
-import { hasArabic, translateOnDevice, translateExternally } from './translation.js?v=20261230v';
+import { hasArabic, translateOnDevice, translateExternally } from './translation.js?v=20261230w';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const sb = createClient('https://qcuwewlgadtfssqpaqxw.supabase.co', 'sb_publishable_SPgffKCgUlyj8AIQ3DM36w_bSg21BLl', {
