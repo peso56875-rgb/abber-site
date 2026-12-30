@@ -13,6 +13,7 @@ const cards = `
           </dl>
           <p class="dl-note">كيبورد كامل بالعربي، بالإيموجي والاقتراحات، وبتحويل الكلام العربي لإنجليزي في نفس المكان.</p>
           <a class="button button-primary dl-cta" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.5/abber-1.5.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>نزّل APK</a>
+          <p class="dl-alt" aria-hidden="true"></p>
         </article>
         <article class="dl-card">
           <div class="dl-art" aria-hidden="true">
@@ -54,6 +55,7 @@ const cards = `
           </dl>
           <p class="dl-note">نفس تجربة ويندوز على أجهزة ماك. هنعلن هنا أول ما تبقى جاهزة.</p>
           <a class="button button-primary dl-cta is-soon" aria-disabled="true">قريب</a>
+          <p class="dl-alt" aria-hidden="true"></p>
         </article>
 `;
 

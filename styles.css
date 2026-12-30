@@ -802,7 +802,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 .dl-meta dd { margin: 0; color: var(--ink); font-weight: 800; }
 .dl-note { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.7; }
 .dl-cta { width: 100%; margin-block-start: auto; }
-.dl-alt { margin-block-start: -8px; text-align: center; color: var(--muted-soft); font-size: 12.5px; font-weight: 700; }
+.dl-alt { min-height: 18px; margin-block-start: -8px; text-align: center; color: var(--muted-soft); font-size: 12.5px; font-weight: 700; line-height: 1.4; }
 .dl-alt a { color: var(--green-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .dl-alt a:hover { color: #2c664d; }
 :root[data-theme="dark"] .dl-alt { color: #9fb6a8; }
