@@ -1,4 +1,4 @@
-import { hasArabic, translateOnDevice, translateExternally } from './translation.js';
+import { hasArabic, translateOnDevice, translateExternally } from './translation.js?v=20261230a';
 
 const greetings = [
   ['أهلاً!', 'Hello!'],
