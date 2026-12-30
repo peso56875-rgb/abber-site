@@ -59,3 +59,51 @@ jobs:
           Get-Process | Where-Object { $_.ProcessName -like 'Abber*' } | Select-Object ProcessName, Id
           Stop-Process -Name Abber -Force -ErrorAction SilentlyContinue
           Get-Content app.err -ErrorAction SilentlyContinue | Select-Object -First 20
+
+  published:
+    runs-on: windows-latest
+    steps:
+      - name: Download the published release asset
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri 'https://github.com/peso56875-rgb/abber-site/releases/download/desktop-v1.3/Abber-Windows-1.3-Full.zip' -OutFile published.zip
+          Get-Item published.zip | Select-Object Name, Length
+          (Get-FileHash published.zip -Algorithm SHA256).Hash
+
+      - name: Unpack it
+        shell: pwsh
+        run: |
+          Expand-Archive -Path published.zip -DestinationPath pub -Force
+          Get-ChildItem pub\Abber | Select-Object -First 8 Name
+          Get-ChildItem pub\Abber\resources\app\engine
+
+      - name: Get real speech audio
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/samples/jfk.wav' -OutFile speech.wav
+
+      - name: Run the published engine on that audio
+        shell: pwsh
+        run: |
+          $engine = "pub\Abber\resources\app\engine\whisper-cli.exe"
+          $model = "pub\Abber\resources\app\models\ggml-small-q5_1.bin"
+          & $engine -m $model -f speech.wav -nt -np 2>&1 | Tee-Object engine.log
+          $code = $LASTEXITCODE
+          "engine exit: $code"
+          if ($code -ne 0) { Write-Error "the published engine exited with $code"; exit 1 }
+          if ((Get-Content engine.log -Raw) -match 'my fellow Americans') { "the published engine transcribed real audio on Windows" }
+          else { Write-Error "no transcription from the published engine"; exit 1 }
+
+      - name: Launch the published app
+        shell: pwsh
+        run: |
+          $proc = Start-Process -FilePath "pub\Abber\Abber.exe" -ArgumentList '--no-sandbox' -PassThru -RedirectStandardOutput app.log -RedirectStandardError app.err
+          Start-Sleep -Seconds 20
+          if ($proc.HasExited) {
+            "published app exited early with code $($proc.ExitCode)"
+            Get-Content app.log, app.err -ErrorAction SilentlyContinue
+            Write-Error "the published app did not stay running"
+            exit 1
+          }
+          "OK: published app alive after 20s"
+          Stop-Process -Name Abber -Force -ErrorAction SilentlyContinue
