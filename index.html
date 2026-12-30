@@ -35,6 +35,8 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-android" viewBox="0 0 24 24"><path d="M6 10.5v6.5a1.6 1.6 0 0 0 1.6 1.6h.9v2.2a1.4 1.4 0 0 0 2.8 0v-2.2h1.4v2.2a1.4 1.4 0 0 0 2.8 0v-2.2h.9A1.6 1.6 0 0 0 18 17v-6.5M6 10.5h12M6 10.5A6 6 0 0 1 18 10.5M3.6 11.2v5a1.3 1.3 0 0 0 2.6 0v-5a1.3 1.3 0 0 0-2.6 0Zm14.2 0v5a1.3 1.3 0 0 0 2.6 0v-5a1.3 1.3 0 0 0-2.6 0ZM9.4 5.4 8.2 3.6M14.6 5.4l1.2-1.8M9.6 8.4h.01M14.4 8.4h.01"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 5h4m-3 13.5h2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M9 20.5h6m-3-4v4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 18.5h19"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -63,7 +65,6 @@
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="header-actions">
-        <a class="button button-small button-light" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ثبّت نسخة الويب</a>
         <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="الوضع الغامق"><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
         <button class="icon-button menu-toggle" type="button" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
@@ -83,7 +84,6 @@
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.0/abber-1.0-6b5e86e2.apk" download><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg> نزّل تطبيق الأندرويد</a>
             <a class="button button-secondary" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> جرّب عَبِّر الآن</a>
-            <a class="button button-ghost" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ثبّت نسخة الويب</a>
           </div>
           <p class="apk-note">نسخة أولى · ثبّتها من ملف مباشرة، مش من بلاي ستور</p>
           <p class="hero-note"><span class="live-dot"></span> متاح من المتصفح <span class="separator"></span> بدون حساب</p>
@@ -97,40 +97,26 @@
     <pattern id="blush" width="4.4" height="4.4" patternUnits="userSpaceOnUse">
       <circle class="dot-b" cx="1.3" cy="1.3" r=".85" fill="#8e483c" opacity=".38"/>
     </pattern>
-    <path id="arch" d="M58 433V286C58 146 170 49 323 49s269 97 269 237v147q0 28-28 28H86q-28 0-28-28Z"/>
+    <path id="arch" d="M58 433V302C58 192 170 100 323 100s269 92 269 202v131q0 28-28 28H86q-28 0-28-28Z"/>
     <clipPath id="arch-clip"><use href="#arch"/></clipPath>
     <clipPath id="mic-clip"><rect x="171" y="157" width="125" height="190" rx="62.5"/></clipPath>
   </defs>
 
-  <use href="#arch" class="stage" fill="#dcebd8"/>
+  <use href="#arch" class="stage" fill="#e7f1e1"/>
   <g clip-path="url(#arch-clip)">
-    <path d="M52 207C104 239 159 222 173 165s62-95 126-126H50Z" fill="url(#dots)" opacity=".48"/>
-    <path d="M650 244c-88 7-117 55-111 111s25 84-69 113h180Z" fill="url(#dots)" opacity=".59"/>
     <path class="stage-ground" d="M54 414c78-26 141-19 208-9 89 13 239-31 331 10v76H53Z" fill="#cee3cb" opacity=".57"/>
-    <path d="M90 283c25-121 120-206 233-207 120 0 210 69 236 173" stroke="#7fa78b" stroke-width="1.3" stroke-dasharray="3 7" stroke-linecap="round" opacity=".65"/>
-    <path d="M85 360c26-104 100-163 224-171 92-6 183 4 250 73" stroke="#84ab8d" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
-    <circle cx="319" cy="268" r="148" stroke="#f6f9e9" stroke-width="1.5" opacity=".85"/>
-    <circle cx="319" cy="268" r="155" stroke="#f6f9e9" opacity=".65"/>
+    <path d="M104 300c22-100 108-171 219-172 113 0 197 57 222 145" stroke="#7fa78b" stroke-width="1.3" stroke-dasharray="3 7" stroke-linecap="round" opacity=".65"/>
+    <circle cx="319" cy="292" r="130" stroke="#f6f9e9" stroke-width="1.5" opacity=".85"/>
   </g>
   <use href="#arch" stroke="#b8cfb6" stroke-width="1.25"/>
 
   <g stroke="#255743" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M74 410c-33 13-58-6-48-24 6-10 26-1 15 11-16 17-40 13-44 8" stroke="#648c73" stroke-dasharray="3 6" stroke-width="1.7"/>
-    <path d="M96 214q-13 9-20 27m34-20q-7 4-12 13" stroke-width="2.4"/>
-    <path d="M361 149q9 2 16 8m-12-21q17 0 27 9" stroke-width="2.2"/>
-    <path d="M573 158q9 1 15 7m-9-19q11 2 18 10" stroke-width="2.3"/>
-    <path d="M96 333q-14-7-25-6m19 20q-13-1-23 4" stroke-width="2.3"/>
-    <path d="M578 379q14-2 23-9m-19-3q6-1 11-6" stroke-width="2"/>
-    <path d="M318 103q3 20 20 24-17 4-20 23-4-19-21-23 17-4 21-24Z" fill="#f5c86f" stroke-width="2.4"/>
-    <path d="M112 378q3 12 14 14-11 2-14 15-2-12-13-15 11-2 13-14Z" fill="#fff7e1" stroke-width="2"/>
-    <path d="M544 370q3 10 12 12-9 2-12 12-2-10-11-12 9-2 11-12Z" fill="#f9c776" stroke-width="2"/>
-    <path d="M409 121q2 7 9 9-7 2-9 10-2-8-10-10 8-2 10-9Z" fill="#fbf8e8" stroke-width="1.7"/>
-    <path d="M532 92v13m-6.5-6.5h13M107 180v12m-6-6h12M601 296v12m-6-6h12" stroke-width="1.6"/>
-    <circle cx="132" cy="141" r="2.2" fill="#255743" stroke="none"/>
-    <circle cx="546" cy="157" r="2.2" fill="#255743" stroke="none"/>
-    <circle cx="573" cy="402" r="2.2" fill="#255743" stroke="none"/>
+    <path d="M318 140q3 20 20 24-17 4-20 23-4-19-21-23 17-4 21-24Z" fill="#f5c86f" stroke-width="2.4"/>
+    <path d="M126 392q3 12 14 14-11 2-14 15-2-12-13-15 11-2 13-14Z" fill="#fff7e1" stroke-width="2"/>
+    <path d="M520 152q3 10 12 12-9 2-12 12-2-10-11-12 9-2 11-12Z" fill="#f9c776" stroke-width="2"/>
   </g>
 
+  <path d="M104 429h442" stroke="#b8cfb6" stroke-width="1" stroke-linecap="round"/>
   <g fill="#316b50">
     <ellipse cx="216" cy="434" rx="114" ry="13.5" opacity=".15"/>
     <ellipse cx="436" cy="438" rx="99" ry="13" opacity=".15"/>
@@ -376,14 +362,11 @@
         <div class="download-copy">
           <span class="eyebrow download-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> عَبِّر على الموبايل</span>
           <h2 id="download-title">خلي عَبِّر <span>على موبايلك.</span></h2>
-          <p>ضيف نسخة الويب لشاشتك الرئيسية وافتحها وقت ما تحتاجها. اتكلم أو اكتب بالعربي، وانسخ الإنجليزي لأي تطبيق.</p>
+          <p>نزّل تطبيق الأندرويد، ثبّته من الملف، واتكلم أو اكتب بالعربي وانسخ الإنجليزي لأي تطبيق.</p>
           <div class="download-actions">
             <a class="button button-cream" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.0/abber-1.0-6b5e86e2.apk" download><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg> نزّل تطبيق الأندرويد</a>
-            <button class="button button-outline" type="button" id="install-button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> ضيف نسخة الويب</button>
           </div>
           <p class="apk-note apk-note-dark">نسخة أولى · ثبّتها من ملف مباشرة، مش من بلاي ستور</p>
-          <p id="install-status" class="install-status" role="status" hidden></p>
-          <p class="download-note"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> تطبيق الأندرويد بيتثبت من الملف، ونسخة الويب بتتثبت من المتصفح.</p>
         </div>
         <div class="phone-scene" aria-hidden="true">
           <span class="phone-orbit"></span><span class="phone-spark spark-large">✧</span><span class="phone-spark spark-small">✦</span>
@@ -406,7 +389,7 @@
         <h2 id="faq-title">عندك <span class="green-word">سؤال؟</span></h2>
       </div>
       <div class="faq-list">
-        <details name="faq" open><summary>هل عَبِّر بيتضاف للكيبورد دلوقتي؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>على أندرويد أيوه: نزّل ملف التطبيق من قسم الموبايل، ثبّته، وبعدين فعّله من إعدادات الكيبورد في الجهاز. دي نسخة أولى، فلو حصلت مشكلة قولنا. على آيفون لسه لأ: المتاح نسخة ويب تضيفها للشاشة الرئيسية وتنسخ منها، وكيبورد الطرف التالت ما يقدرش يسجّل من الميكروفون مباشرة.</p></details>
+        <details name="faq" open><summary>هل عَبِّر بيتضاف للكيبورد دلوقتي؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>على أندرويد أيوه: نزّل ملف التطبيق من قسم الموبايل، ثبّته، وبعدين فعّله من إعدادات الكيبورد في الجهاز. دي نسخة أولى، فلو حصلت مشكلة قولنا. على آيفون لسه مفيش تطبيق، والمتاح إنك تفتح الموقع من المتصفح وتنسخ منه، لأن كيبورد الطرف التالت ما يقدرش يسجّل من الميكروفون مباشرة.</p></details>
         <details name="faq"><summary>هل لازم أتكلم بالفصحى؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>لأ. جرّب المصري، الخليجي، الشامي أو المغاربي. دقة الإملاء بتعتمد على اللغة اللي متصفحك بيدعمها وطريقة النطق. لو كلمة اتسمعت غلط، تقدر تعدّلها قبل الترجمة.</p></details>
         <details name="faq"><summary>أعمل إيه لو الميكروفون ما اشتغلش؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>افتح الصفحة في تبويب مستقل وراجع إذن الميكروفون. لو المتصفح مش بيدعم الإملاء، اكتب النص في خانة العربي أو استخدم الإملاء من كيبورد جهازك وبعدين اضغط «ترجم النص».</p></details>
         <details name="faq"><summary>بيحصل إيه لكلامي لما أترجمه؟ <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. متصفحك بيتولّى التعرف على الصوت. بنستخدم الترجمة المدمجة في المتصفح لو متاحة؛ لو مش متاحة بنطلب إذنك قبل إرسال النص لخدمة MyMemory. <button class="text-button" type="button" data-privacy>تفاصيل الخصوصية</button></p></details>
@@ -415,6 +398,120 @@
   </main>
 
   <footer class="site-footer">
+    <div class="shell footer-stage">
+      <div class="footer-stage-copy">
+        <h2>نزّل عَبِّر على جهازك</h2>
+        <p>نسخة أندرويد الأولى متاحة النهاردة. ويندوز وماك في الطريق.</p>
+        <ul class="platform-list">
+          <li><a class="platform-slot is-ready" href="https://github.com/peso56875-rgb/abber-site/releases/download/v1.0/abber-1.0-6b5e86e2.apk" target="_blank" rel="noopener noreferrer"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg></span><span class="platform-name">أندرويد</span><span class="platform-state">متاح · نزّل APK</span></a></li>
+          <li><span class="platform-slot is-soon"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="platform-name">ويندوز</span><span class="platform-state">قريب</span></span></li>
+          <li><span class="platform-slot is-soon"><span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span><span class="platform-name">ماك</span><span class="platform-state">قريب</span></span></li>
+        </ul>
+      </div>
+      <div class="footer-stage-art"><svg class="footer-art" viewBox="46 86 558 402" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="fdots" width="6.5" height="6.5" patternUnits="userSpaceOnUse"><circle class="fd-d" cx="1.7" cy="1.8" r="1" fill="#356b51" opacity=".32"/></pattern>
+        <pattern id="fblush" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle class="fd-b" cx="1.3" cy="1.3" r=".85" fill="#8e483c" opacity=".38"/></pattern>
+        <path id="farch" d="M58 433V302C58 192 170 100 323 100s269 92 269 202v131q0 28-28 28H86q-28 0-28-28Z"/>
+        <clipPath id="fclip"><use href="#farch"/></clipPath>
+      </defs>
+      <use href="#farch" class="footer-stage-fill" fill="#e7f1e1"/>
+      <g clip-path="url(#fclip)">
+        <path class="footer-stage-ground" d="M54 414c78-26 141-19 208-9 89 13 239-31 331 10v76H53Z" fill="#cee3cb" opacity=".57"/>
+        <circle cx="319" cy="292" r="130" stroke="#f6f9e9" stroke-width="1.5" opacity=".85"/>
+      </g>
+      <use href="#farch" stroke="#b8cfb6" stroke-width="1.25"/>
+      <path d="M104 429h442" stroke="#b8cfb6" stroke-width="1" stroke-linecap="round"/>
+      <!-- Flexible ink limbs sit behind the painted bodies. -->
+  <g stroke="#1b4537" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M185 272c-24 23-45 18-58 5l-9-13M283 289c17 21 38 34 66 16"/>
+    <path d="M220 338c-1 33-11 54-33 69m72-70c10 23 13 46 13 66"/>
+    <path d="M387 302c-17 19-30 22-51 16m165-47c24 13 50-6 53-34l1-9"/>
+    <path d="M415 350c-3 26-7 48-29 68m70-66c6 22 22 36 40 53"/>
+  </g>
+  <g stroke="#6a9c77" stroke-width="2.1" stroke-linecap="round" opacity=".85">
+    <path d="M219 355q-4 27-22 44m67-45q7 22 6 40M412 371q-4 25-16 37m67-36q10 17 24 27"/>
+    <path d="M152 288q-14 2-25-11m381-1q28 2 41-28"/>
+  </g>
+
+  <!-- Leading microphone, a two-tone screen-printed capsule. -->
+  <g transform="rotate(-13 233 252)" stroke="#193e32" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 154h15c35 0 62 28 62 62v67a64 64 0 0 1-63 64h-15Z" fill="#509777"/>
+    <path d="M301 295c-7 25-20 35-40 43" stroke="#a8d1b0" stroke-width="2.4"/>
+    <rect x="171" y="157" width="125" height="190" rx="62.5" fill="#89bd99"/>
+    <g clip-path="url(#mic-clip)" stroke="none">
+      <path d="M171 282q42 52 125 22v45H171Z" fill="#5d9f7e" opacity=".45"/>
+      <path d="M248 349q37-46 24-112h33v112Z" fill="url(#fdots)"/>
+    </g>
+    <path d="M183 218c0-26 17-45 36-48" stroke="#e7f0d3" stroke-width="3.2"/>
+    <path d="M205 194h58m-66 13h74m-76 13h78" stroke="#285740" stroke-width="4.5"/>
+    <path d="M211 191h12m-16 13h20m-18 13h17" stroke="#c7e4c4" stroke-width="1.4" opacity=".8"/>
+    <path d="M188 325q17 20 49 20" stroke="#d4e9c9" stroke-width="2.4"/>
+    <g stroke="none">
+      <ellipse cx="215" cy="255" rx="6.3" ry="13.6" transform="rotate(4 215 255)" fill="#193e32"/>
+      <ellipse cx="246" cy="254" rx="6.3" ry="13.6" transform="rotate(4 246 254)" fill="#193e32"/>
+      <circle cx="216.5" cy="250" r="2.1" fill="#f9f8e7"/>
+      <circle cx="247.5" cy="249" r="2.1" fill="#f9f8e7"/>
+      <ellipse cx="199" cy="273" rx="8" ry="4.5" fill="#f39b84" opacity=".89"/>
+      <ellipse cx="264" cy="271" rx="8" ry="4.5" fill="#f39b84" opacity=".89"/>
+    </g>
+    <path d="M217 277q15 7 34-1c-3 11-10 20-18 20-7 0-13-7-16-19Z" fill="#214638" stroke-width="2.6"/>
+    <path d="M221 279q13 4 26-1l-2 5q-12 5-21 1Z" fill="#fff5dd" stroke="none"/>
+    <path d="M226 292q7-6 14 0-8 5-14 0Z" fill="#eba085" stroke="none"/>
+    <path d="M207 237q4-5 10-4m23 0q6-3 11 2" stroke-width="2"/>
+    <path d="M231 316h9" stroke="#285940" stroke-width="2"/>
+  </g>
+
+  <!-- Letter bubble buddy. -->
+  <g transform="rotate(9 444 278)" stroke="#402d26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M440 207h49q40 0 40 39v75q0 39-41 39h-60l-29 18 5-23-18-25Z" fill="#e47b56"/>
+    <path d="M516 286v28q0 27-19 31" stroke="#f7af89" stroke-width="2.2"/>
+    <path d="M395 204h89q35 0 35 36v78q0 35-38 35h-47l-37 24 7-24h-9q-35 0-35-33v-80q0-36 35-36Z" fill="#ffa981"/>
+    <path d="M360 315q75 33 158-3v6q0 35-37 35h-47l-37 24 7-24h-9q-34 0-35-33Z" fill="#ee8a68" stroke="none" opacity=".65"/>
+    <path d="M395 204h89q35 0 35 36v78q0 35-38 35h-47l-37 24 7-24h-9q-35 0-35-33v-80q0-36 35-36Z"/>
+    <path d="M372 249v-9q0-23 23-24h23" stroke="#ffe2b9" stroke-width="3.4"/>
+    <path d="M373 320q2 19 22 20" stroke="#ffcca6" stroke-width="2.7"/>
+    <path d="M514 315q-18 4-34 4v27q26 1 34-22Z" fill="url(#fblush)" stroke="none"/>
+    <path d="M398 255q6-6 13-3m29 0q7-5 14 0" stroke-width="2"/>
+    <g stroke="none">
+      <ellipse cx="406" cy="276" rx="6.5" ry="13" transform="rotate(-6 406 276)" fill="#402d26"/>
+      <ellipse cx="448" cy="275" rx="6.5" ry="13" transform="rotate(-6 448 275)" fill="#402d26"/>
+      <circle cx="404.5" cy="271" r="2" fill="#fff4df"/>
+      <circle cx="446.5" cy="270" r="2" fill="#fff4df"/>
+      <ellipse cx="390" cy="292" rx="9" ry="5" fill="#e88171"/>
+      <ellipse cx="467" cy="292" rx="9" ry="5" fill="#e88171"/>
+      <ellipse cx="390" cy="292" rx="9" ry="5" fill="url(#fblush)"/>
+      <ellipse cx="467" cy="292" rx="9" ry="5" fill="url(#fblush)"/>
+    </g>
+    <path d="M411 293q16 6 34-2c-3 14-10 22-18 22-7 0-13-9-16-20Z" fill="#4a3027" stroke-width="2.6"/>
+    <path d="M415 295q11 3 25-1l-3 5q-11 4-20 0Z" fill="#fff5dd" stroke="none"/>
+    <path d="M421 309q7-6 14 0-8 5-14 0Z" fill="#f59a81" stroke="none"/>
+  </g>
+
+  <!-- Cream gloves and soft, chunky shoes. -->
+  <g fill="#fff5dc" stroke="#1c4436" stroke-width="3.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M115 275q-14-5-15-17l1-11-8-11q-6-8-1-11 4-2 9 4l6 6-3-11q-3-9 3-10 5-1 8 7l3 9 1-8q0-7 6-6 5 0 5 7l-1 13q10-6 13 0 2 5-5 11l-7 6q0 12-10 17Z"/>
+    <path d="M110 248q10-11 17-7m-17 23q6 4 12 0" fill="none" stroke-width="2"/>
+    <path d="M335 311q6-10 15-8l5 0q7 0 8 5 1 5-6 6l-4 1q1 7-6 9-9 3-16-3-2-6 4-10Z"/>
+    <path d="M324 317q-8-4-6-10 2-4 8-2l9 4q9 1 10 8 1 6-7 7-10 1-14-7Z"/>
+    <path d="M540 229q-3-5-4-12l-3-13q-1-7 4-8 4-1 7 5l3 6 2-17q1-9 7-8 5 1 4 8l-1 11 5-9q4-7 9-4 5 3 1 10l-5 10 7-5q6-4 9 1 2 4-3 8l-12 11q-4 11-16 13-9 0-14-7Z"/>
+    <path d="M546 220q5-8 15-6m-14 15q6 4 13-1" fill="none" stroke-width="2"/>
+    <path d="M192 402q-7-7-15-2l-11 7q-24-1-34 8-6 6-3 14 3 7 15 7h35q22 0 26-14 2-11-13-20Z"/>
+    <path d="M130 426q25 3 53 1 14-1 19-8m-52-7 5 6m4-9 5 6" fill="none" stroke-width="2.3"/>
+    <path d="M271 396q12-3 19 7l6 13q22 4 25 12 2 7-7 10h-43q-19-1-19-15-1-20 19-27Z"/>
+    <path d="M253 425q6 7 19 7h47m-29-12 8-3m-13-3 8-4" fill="none" stroke-width="2.2"/>
+    <path d="M396 409q-9-8-16-3l-11 8q-18-3-27 6-8 8-2 15 4 6 15 6h35q19 0 19-12 0-11-13-20Z"/>
+    <path d="M339 430q10 5 48 4 12 0 20-6m-47-10 5 6m5-8 4 6" fill="none" stroke-width="2.2"/>
+    <path d="M487 399q9-8 18-3 7 4 12 17 22 4 24 13 2 8-8 12h-36q-21 0-20-16 0-13 10-23Z"/>
+    <path d="M477 424q8 7 21 7h41m-27-15 7-3m-13-3 8-4" fill="none" stroke-width="2.2"/>
+  </g>
+
+  <g stroke="#4a7f60" stroke-width="1.6" stroke-linecap="round">
+    <path d="M103 447h40m417-2h19m-186 18h45m-243 2h24" opacity=".51"/>
+    <path d="M111 443q4-6 9-6m429 6q5-5 8-4" opacity=".6"/>
+  </g>
+</svg></div>
+    </div>
     <div class="shell footer-inner">
       <div><a class="brand" href="#top" aria-label="عَبِّر · الرئيسية"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span><span>عَبِّر<span class="brand-period">.</span></span></a><p>لكل فكرة تستاهل تتقال.</p></div>
       <div class="footer-links"><a href="#demo">جرّب عَبِّر</a><a href="#download">التثبيت</a><button class="text-button" type="button" data-privacy>الخصوصية</button></div>
@@ -428,20 +525,6 @@
     </div>
   </footer>
 
-  <dialog class="dialog" id="install-dialog" aria-labelledby="install-title">
-    <div class="dialog-inner">
-      <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="إغلاق" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
-      <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-      <h2 id="install-title">ثبّت نسخة الويب</h2>
-      <p>هتفتح عَبِّر من أيقونة على الشاشة الرئيسية، مش من داخل الكيبورد.</p>
-      <div class="install-options">
-        <div><h3>آيفون <span lang="en" dir="ltr">iOS</span></h3><p>افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div>
-        <div><h3>أندرويد <span lang="en" dir="ltr">Android</span></h3><p>افتح الموقع في Chrome ← قائمة النقاط الثلاث ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>
-      </div>
-      <form method="dialog"><button class="button button-primary">تمام</button></form>
-    </div>
-  </dialog>
-
   <dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="dialog-inner">
       <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="إغلاق" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
@@ -449,7 +532,7 @@
       <h2 id="privacy-title">خصوصية كلامك</h2>
       <ul class="privacy-list">
         <li>عَبِّر بيبدأ الإملاء بطلب منك؛ المتصفح ممكن يعالج الصوت على جهازك أو يرسله لمزود الإملاء الخاص به.</li>
-        <li>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. المتصفح بيحتفظ بملفات الموقع فقط لتشغيل نسخة الويب.</li>
+        <li>عَبِّر ما بيخزّنش تسجيلات أو سجل ترجمة. المتصفح بيحتفظ بملفات الموقع بس، عشان يفتح بسرعة.</li>
         <li>لو الترجمة على الجهاز مش متاحة، تقدر تسمح بإرسال النص فقط إلى <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">MyMemory</a> لترجمته. ما تستخدمش الخدمة الخارجية لمحتوى حساس أو سري.</li>
       </ul>
       <form method="dialog"><button class="button button-primary">تمام</button></form>

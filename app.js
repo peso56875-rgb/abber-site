@@ -421,40 +421,6 @@ sceneNext.addEventListener('click', () => {
   greetingTimer = setTimeout(() => scene.classList.remove('is-changing'), 390);
 });
 
-const install = $('#install-button');
-const installDialog = $('#install-dialog');
-const installStatus = $('#install-status');
-let installPrompt;
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  installPrompt = event;
-});
-install.addEventListener('click', async () => {
-  if (!installPrompt) {
-    installDialog.showModal();
-    return;
-  }
-  const prompt = installPrompt;
-  installPrompt = undefined;
-  install.disabled = true;
-  try {
-    const choice = (await prompt.prompt()) ?? (await prompt.userChoice);
-    if (choice?.outcome === 'accepted') markInstalled();
-    else installDialog.showModal();
-  } catch {
-    installDialog.showModal();
-  } finally {
-    install.disabled = false;
-  }
-});
-function markInstalled() {
-  installPrompt = undefined;
-  installStatus.textContent = 'تقدر تفتح عَبِّر من أيقونته على الشاشة الرئيسية.';
-  installStatus.hidden = false;
-}
-window.addEventListener('appinstalled', markInstalled);
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) markInstalled();
-
 const privacy = $('#privacy-dialog');
 document.querySelectorAll('[data-privacy]').forEach(button => button.addEventListener('click', () => privacy.showModal()));
 
