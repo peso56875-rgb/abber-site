@@ -649,3 +649,11 @@ figure, p, h1, h2, h3 { margin: 0; }
 :root[data-theme="dark"] .compare-after .compare-tag { background: #0f3a2f; border-color: #3d7361; color: #dff0d7; }
 :root[data-theme="dark"] .compare-en { background: #0a2721; border-color: var(--d-line); color: #cfe0d2; }
 :root[data-theme="dark"] .compare-before .compare-en { color: #b9c9ba; }
+
+/* text sitting on the cream illustration surfaces stays dark in the dark theme */
+:root[data-theme="dark"] .speech-bubble,
+:root[data-theme="dark"] .narr-bubble,
+:root[data-theme="dark"] .narr-typed,
+:root[data-theme="dark"] .phone-mock { color: #1c4436; }
+:root[data-theme="dark"] .phone-mock .brand-period { color: #c8593c; }
+:root[data-theme="dark"] .narr-typed { background: #fff9e4; }
