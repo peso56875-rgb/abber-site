@@ -743,7 +743,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 }
 .footer-id { order: -1; text-align: end; padding-block-end: 26px; }
 .footer-wordmark { display: block; font-family: var(--display); font-size: clamp(52px, 11.7vw, 160px); font-weight: 800; line-height: 1.12; letter-spacing: -.004em; color: #f8f4e4; }
-.footer-dot { color: var(--coral); font-size: .5em; }
+.footer-dot { margin-inline-start: .08em; color: var(--coral); font-size: .5em; }
 .footer-mega-tag { margin: clamp(10px, 1.3vw, 18px) 0 0; color: #b3cbbb; font-size: clamp(15px, 1.7vw, 20px); font-weight: 700; }
 .footer-mega-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 26px 30px; border-block-start: 1px solid #ffffff24; }
 .footer-col h3 { color: #9cbfab; font-size: 13px; font-weight: 800; }
