@@ -195,6 +195,9 @@ async function runTranslation() {
   refreshControls();
   announce('بنترجم كلامك…');
 
+  // المحاولة الفاشلة أو اللي اتعملت على الجهاز مبتتحسبش على حد المستخدم
+  let delivered = false;
+  let usedCloud = false;
   try {
     let translated;
     try {
@@ -220,10 +223,12 @@ async function runTranslation() {
         return;
       }
       announce('بنترجم النص…');
+      usedCloud = true;
       translated = await translateExternally(text, { signal });
     }
     signal.throwIfAborted();
     setResult(translated);
+    delivered = true;
     announce('الترجمة جاهزة للنسخ.');
   } catch (error) {
     if (!signal.aborted) {
@@ -232,6 +237,10 @@ async function runTranslation() {
         : 'الترجمة ما كملتش. راجع الاتصال أو جرّب جملة أقصر.', 'error');
     }
   } finally {
+    if (!delivered || !usedCloud) {
+      // رجّع الترجمة للرصيد: إما المحاولة فشلت، أو اتعملت على جهاز المستخدم
+      sb.rpc('refund_translation', { p_surface: 'web', p_chars: text.length }).catch(() => {});
+    }
     if (activeTranslation === controller) {
       activeTranslation = undefined;
       refreshControls();
