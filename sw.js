@@ -1,7 +1,7 @@
 // Bump assetVersion AND cacheVersion in every deploy that touches any asset.
 // index.html, downloads.html and app.js carry the same assetVersion in their URLs.
-const cacheVersion = 'abber-site-v27';
-const assetVersion = '20261230w';
+const cacheVersion = 'abber-site-v28';
+const assetVersion = '20270101a';
 const scope = new URL(self.registration.scope);
 const shell = new URL('./index.html', scope).href;
 const files = [

@@ -176,3 +176,24 @@ load().catch((e) => {
   show('signin');
   $('acc-signin-msg').textContent = 'حصلت مشكلة في تحميل الحساب: ' + e.message;
 });
+
+// ربط جهاز: التطبيق بيعرض كود، والمستخدم بيكتبه هنا.
+const linkForm = $('link-form');
+if (linkForm) linkForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = ($('link-code').value || '').replace(/\D/g, '');
+  const msg = $('link-msg');
+  if (code.length !== 6) { msg.textContent = 'اكتب الست أرقام كاملة.'; return; }
+  const btn = $('link-submit');
+  btn.disabled = true;
+  msg.textContent = 'بنربط…';
+  const { data, error } = await sb.rpc('device_pair_claim', { p_code: code });
+  btn.disabled = false;
+  if (error) {
+    msg.textContent = /bad_code/.test(error.message || '') ? 'الكود مش صح أو انتهت صلاحيته.' : ('مش عارف أربط: ' + error.message);
+    return;
+  }
+  $('link-code').value = '';
+  msg.textContent = 'تم الربط ✓' + (data && data.replaced ? ' (شلنا جهاز قديم: ' + data.replaced + ')' : '');
+  load();
+});
